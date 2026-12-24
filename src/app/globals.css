@@ -1,49 +1,83 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --emerald: #059669;
+  --emerald-dark: #047857;
+  --emerald-soft: #d1fae5;
+  --gold: #d4a017;
+  --gold-soft: #fdf3d4;
+  --tangent: #047857;
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --card: #ffffff;
+  --bg: #f7f5ef;
+  --wrong: #c2410c;
+  --wrong-soft: #ffedd5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.5;
+}
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--emerald-dark); }
+
+.home, .lesson { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+.hero { padding: 1.5rem 0 1rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--emerald-dark); margin-bottom: 0.4rem; }
+.stats { color: var(--muted); font-weight: 700; }
+.note { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+
+.lessons { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.lesson-card {
+  display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+  background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--emerald);
+  border-radius: 14px; padding: 1rem;
+}
+.lesson-card p { margin: 0; color: var(--muted); }
+.lesson-card .meta { font-size: 0.85rem; margin-top: 0.3rem; }
+.lesson-card.soon { border-left-color: var(--gold); opacity: 0.75; }
+.badge { background: var(--gold-soft); color: #7a5b00; border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.8rem; white-space: nowrap; }
+
+.primary {
+  display: inline-block; background: var(--emerald); color: #fff; border: 0; border-radius: 12px;
+  padding: 0.75rem 1.2rem; font-size: 1.05rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  font-family: inherit; white-space: nowrap;
+}
+.primary:hover { background: var(--emerald-dark); }
+.primary:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.lesson-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.back { text-decoration: none; font-weight: 700; }
+.dots { display: flex; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.dots li { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.dots li.done { background: var(--emerald); }
+.dots li.now { background: var(--gold); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.card.center { text-align: center; align-items: center; }
+.graph { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); touch-action: none; }
+.slider { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 700; }
+.slider input { width: 100%; accent-color: var(--emerald); height: 2rem; }
+.readout { font-size: 1.2rem; margin: 0; }
+.hint { color: var(--muted); margin: 0; }
+.win { background: var(--emerald-soft); border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0; }
+.score { font-size: 1.4rem; font-weight: 700; color: var(--emerald-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Light graph theme, so the curve and lines stand out (Mafs defaults to dark). */
+.graph .MafsView {
+  --mafs-bg: #ffffff;
+  --mafs-fg: #1f2933;
+  --mafs-line-color: #e4e9ef;
+  --mafs-origin-color: #7b8794;
 }
