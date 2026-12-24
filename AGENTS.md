@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## See the Math house rules
+
+- Maths and storage logic go in pure, unit-tested functions in `src/lib/`; components only render.
+- Every drag interaction needs a keyboard/slider alternative.
+- No accounts, tracking or server-side learner data. Progress stays in localStorage.
+- No medical or treatment claims.
+- Before saying work is done, run: `npm run typecheck && npm run lint && npm test && npm run build`.

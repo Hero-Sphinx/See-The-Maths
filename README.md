@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# See the Math
 
-## Getting Started
+Maths you can see and touch. Short interactive calculus lessons (3 minutes or
+less, one idea per screen), designed with ADHD learners in mind.
 
-First, run the development server:
+> A learning tool, not a medical or treatment tool. Progress is stored only in
+> the learner's own browser (localStorage); nothing is sent to a server.
+
+## What's in v1
+
+- **Lesson 1: "The derivative is a slope"** (curve f(x) = x²)
+  1. Warm-up quiz (answers are recorded, not revealed)
+  2. Drag a point along the curve
+  3. Shrink a secant line's gap `h` until it becomes the tangent
+  4. Tangent challenges: make the slope 0, then 2
+  5. Final check (same questions, instant feedback) → shows warm-up vs final score
+- Home page with lesson cards, completion count and a daily streak
+- Every drag interaction has a keyboard/slider alternative
+- Atkinson Hyperlegible font, `prefers-reduced-motion` respected, mobile-first
+
+Coming next: limits, the chain rule, area under a curve.
+
+## Stack
+
+Next.js 16 (App Router, TypeScript) · React 19 · [Mafs](https://mafs.dev) for
+interactive graphs · Vitest + Testing Library.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install        # .npmrc sets legacy-peer-deps (eslint 10 peer conflict)
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks (same as CI)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck  # next typegen + tsc --noEmit
+npm run lint
+npm test           # vitest
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```
+src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
+src/lib/progress.ts      localStorage progress + streak (defensive parsing)
+src/lib/quiz.ts          question data and scoring
+src/lib/lessons.ts       lesson catalogue
+src/components/          Quiz, CurveGraph (Mafs), LessonList
+src/app/lessons/...      lesson pages
+tests/                   unit + component tests
+```
 
-To learn more about Next.js, take a look at the following resources:
+## House rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Maths and storage logic live in pure, tested functions in `src/lib/`.
+  Components only render and wire them up.
+- Any new interaction needs a non-drag alternative (slider or buttons).
+- No accounts, no tracking, no server storage of learner data.
+- No medical or treatment claims anywhere in the UI or docs.
+- CI (typecheck, lint, test, build) must be green before merging.
