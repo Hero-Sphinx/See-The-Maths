@@ -14,11 +14,18 @@ less, one idea per screen), designed with ADHD learners in mind.
   3. Shrink a secant line's gap `h` until it becomes the tangent
   4. Tangent challenges: make the slope 0, then 2
   5. Final check (same questions, instant feedback) → shows warm-up vs final score
+- **Lesson 2: "Limits: getting closer"** (f(x) = (x² − 1) ÷ (x − 1), a line with a hole at x = 1)
+  1. Warm-up quiz
+  2. Slide x onto the hole and see "no value" (0 ÷ 0)
+  3. Sneak up with "halfway closer" buttons from the left and the right, and watch f(x) head to 2
+  4. Challenge: get f(x) within 0.01 of 2 without standing on x = 1
+  5. A jump graph: the two sides head to 2 and 3, so the limit does not exist
+  6. Final check → warm-up vs final score
 - Home page with lesson cards, completion count and a daily streak
 - Every drag interaction has a keyboard/slider alternative
 - Atkinson Hyperlegible font, `prefers-reduced-motion` respected, mobile-first
 
-Coming next: limits, the chain rule, area under a curve.
+Coming next: the chain rule, area under a curve.
 
 ## Stack
 
@@ -45,10 +52,11 @@ npm run build
 
 ```
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
+src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
 src/lib/progress.ts      localStorage progress + streak (defensive parsing)
 src/lib/quiz.ts          question data and scoring
 src/lib/lessons.ts       lesson catalogue
-src/components/          Quiz, CurveGraph (Mafs), LessonList
+src/components/          Quiz, CurveGraph and LimitGraph (Mafs), LessonList
 src/app/lessons/...      lesson pages
 tests/                   unit + component tests
 ```
