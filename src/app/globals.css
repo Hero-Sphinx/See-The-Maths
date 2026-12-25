@@ -1,92 +1,161 @@
+/*
+  See the Math design tokens.
+  Idea: a maths notebook. Mint-tinted squared paper, emerald ink, a gold highlighter.
+  One loud element per screen (the live graph); everything else stays quiet.
+*/
 :root {
-  --emerald: #059669;
-  --emerald-dark: #047857;
-  --emerald-soft: #d1fae5;
-  --gold: #d4a017;
-  --gold-soft: #fdf3d4;
-  --tangent: #047857;
-  --ink: #1f2933;
-  --muted: #52606d;
-  --line: #d9e2ec;
-  --card: #ffffff;
-  --bg: #f7f5ef;
+  --paper: #f2f8f4;        /* page: squared paper */
+  --grid: #dcebe2;         /* paper squares */
+  --sheet: #ffffff;        /* the working sheet */
+  --ink: #12302a;          /* text: deep green-black ink */
+  --muted: #4d6b62;
+  --line: #cfe1d7;
+  --emerald: #0b8a5e;
+  --emerald-dark: #0b6b4b;
+  --emerald-soft: #def3e8;
+  --gold: #f2b631;         /* highlighter */
+  --gold-ink: #8a5a00;     /* gold that is readable as text */
+  --gold-soft: #fff3cf;
+  --tangent: #0b6b4b;
   --wrong: #c2410c;
-  --wrong-soft: #ffedd5;
+  --wrong-soft: #ffe9dc;
+  --radius-sheet: 22px;
+  --radius-control: 14px;
+  --shadow-sheet: 0 1px 0 #cfe1d7, 0 14px 30px -18px rgba(18, 48, 42, 0.35);
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--font-body), system-ui, sans-serif;
-  background: var(--bg);
   color: var(--ink);
   font-size: 18px;
-  line-height: 1.5;
+  line-height: 1.55;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
 }
-h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.5rem; }
-h2 { font-size: 1.15rem; margin: 0 0 0.25rem; }
-p { margin: 0 0 0.75rem; }
+
+h1, h2, .hand {
+  font-family: var(--font-hand), var(--font-body), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(1.7rem, 5.5vw, 2.1rem); line-height: 1.15; margin: 0 0 0.4rem; }
+h2 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 0.2rem; }
+p { margin: 0 0 0.75rem; max-width: 62ch; }
 a { color: var(--emerald-dark); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.home, .lesson { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
-.hero { padding: 1.5rem 0 1rem; }
-.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--emerald-dark); margin-bottom: 0.4rem; }
-.stats { color: var(--muted); font-weight: 700; }
-.note { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+/* ---------- Home ---------- */
+.home, .lesson { max-width: 680px; margin: 0 auto; padding: 1rem 1rem 3rem; }
 
-.lessons { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
-.lesson-card {
-  display: flex; gap: 1rem; align-items: center; justify-content: space-between;
-  background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--emerald);
-  border-radius: 14px; padding: 1rem;
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0 1.25rem; }
+.wordmark { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--emerald-dark); text-decoration: none; }
+.wordmark span { color: var(--gold-ink); }
+.streak { background: var(--gold-soft); color: var(--gold-ink); border: 2px solid var(--gold); border-radius: 999px; padding: 0.15rem 0.7rem; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+
+.hero h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); line-height: 1.02; margin-bottom: 0.6rem; }
+.hero > p { font-size: 1.1rem; color: var(--muted); }
+
+.demo { background: var(--sheet); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet); padding: 0.9rem; margin: 1.2rem 0 2rem; }
+.demo-readout { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.3rem 0; flex-wrap: wrap; }
+.demo-readout .big { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--emerald-dark); }
+.demo-readout .what { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+.path-title { font-size: 1.35rem; margin: 0 0 0.9rem; }
+.path { list-style: none; margin: 0; padding: 0; position: relative; }
+.path::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; border-left: 3px dashed var(--line); }
+.stop { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 0.9rem; align-items: start; padding-bottom: 1.1rem; }
+.stop-node {
+  position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.2rem;
+  background: var(--sheet); color: var(--muted); border: 3px solid var(--line);
 }
-.lesson-card p { margin: 0; color: var(--muted); }
-.lesson-card .meta { font-size: 0.85rem; margin-top: 0.3rem; }
-.lesson-card.soon { border-left-color: var(--gold); opacity: 0.75; }
-.badge { background: var(--gold-soft); color: #7a5b00; border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.8rem; white-space: nowrap; }
+.stop.ready .stop-node { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.stop.done .stop-node { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.stop-body { background: var(--sheet); border-radius: 16px; padding: 0.85rem 1rem; box-shadow: var(--shadow-sheet); display: flex; gap: 0.8rem; align-items: center; justify-content: space-between; }
+.stop.soon .stop-body { background: transparent; box-shadow: none; border: 2px dashed var(--line); }
+.stop-body p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.stop-body .stop-meta { font-size: 0.85rem; margin-top: 0.25rem; }
+.stop.soon h2 { color: var(--muted); }
+.soon-label { color: var(--muted); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.note { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
 
+/* ---------- Buttons ---------- */
 .primary {
-  display: inline-block; background: var(--emerald); color: #fff; border: 0; border-radius: 12px;
-  padding: 0.75rem 1.2rem; font-size: 1.05rem; font-weight: 700; text-decoration: none; cursor: pointer;
-  font-family: inherit; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  background: var(--emerald); color: #fff; border: 0; border-radius: var(--radius-control);
+  padding: 0.8rem 1.25rem; font-size: 1.05rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  font-family: inherit; white-space: nowrap; box-shadow: 0 3px 0 var(--emerald-dark);
 }
 .primary:hover { background: var(--emerald-dark); }
-.primary:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-
-.lesson-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-.back { text-decoration: none; font-weight: 700; }
-.dots { display: flex; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
-.dots li { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
-.dots li.done { background: var(--emerald); }
-.dots li.now { background: var(--gold); }
-
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.card.center { text-align: center; align-items: center; }
-.graph { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); touch-action: none; }
-.slider { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 700; }
-.slider input { width: 100%; accent-color: var(--emerald); height: 2rem; }
-.readout { font-size: 1.2rem; margin: 0; }
-.hint { color: var(--muted); margin: 0; }
-.win { background: var(--emerald-soft); border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0; }
-.score { font-size: 1.4rem; font-weight: 700; color: var(--emerald-dark); }
+.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--emerald-dark); }
+.card .primary { width: 100%; padding: 0.95rem 1.25rem; }
 .secondary {
-  background: #fff; color: var(--emerald-dark); border: 2px solid var(--emerald); border-radius: 12px;
-  padding: 0.6rem 0.9rem; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; width: 100%;
+  background: var(--sheet); color: var(--emerald-dark); border: 2px solid var(--emerald); border-radius: var(--radius-control);
+  padding: 0.7rem 0.9rem; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; width: 100%;
 }
 .secondary:hover:not(:disabled) { background: var(--emerald-soft); }
 .secondary:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.primary:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Lesson chrome ---------- */
+.lesson-top { display: grid; gap: 0.55rem; margin-bottom: 1rem; }
+.lesson-top-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.back { text-decoration: none; font-weight: 700; }
+.step-name { color: var(--muted); font-size: 0.95rem; font-weight: 700; margin: 0; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.track li { height: 8px; border-radius: 999px; background: var(--line); }
+.track li.done { background: var(--emerald); }
+.track li.now { background: var(--gold); }
+
+.card {
+  background: var(--sheet); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet);
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+}
+.card.center { text-align: center; align-items: center; }
+.tag { align-self: flex-start; background: var(--gold-soft); color: var(--gold-ink); border-radius: 999px; padding: 0.1rem 0.65rem; font-size: 0.85rem; font-weight: 700; margin: 0; }
+
+.graph { border-radius: 16px; overflow: hidden; border: 2px solid var(--line); touch-action: none; background: #fff; }
+.slider { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 700; }
+.slider input { width: 100%; accent-color: var(--emerald); height: 2.2rem; }
+
+.readout { font-size: 1.15rem; margin: 0; }
+.readout strong { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.45rem; color: var(--emerald-dark); }
+.hint { color: var(--muted); margin: 0; }
+.hint::before { content: "↳ "; color: var(--gold-ink); }
+
+/* The one celebratory moment: the learner did it. */
+.win {
+  background: var(--gold-soft); border-left: 6px solid var(--gold); border-radius: 12px;
+  padding: 0.75rem 0.95rem; margin: 0; animation: pop 260ms ease-out;
+}
+@keyframes pop { from { transform: scale(0.97); } to { transform: scale(1); } }
+
+.done-mark { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 3.2rem; line-height: 1; color: var(--emerald-dark); margin: 0.2rem 0; }
+.score { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0.4rem 0 0.6rem; }
+.score-part { display: grid; justify-items: center; }
+.score-num { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; }
+.score-part.final .score-num { color: var(--emerald-dark); }
+.score-label { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.score-arrow { font-size: 1.6rem; color: var(--gold-ink); }
+
 .sneak { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
-.sneak-side { display: flex; flex-direction: column; gap: 0.3rem; }
+.sneak-side { display: flex; flex-direction: column; gap: 0.3rem; background: var(--paper); border-radius: 14px; padding: 0.7rem; }
 @media (min-width: 560px) { .sneak { grid-template-columns: 1fr 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Light graph theme, so the curve and lines stand out (Mafs defaults to dark). */
+/* Light graph theme that matches the paper (Mafs defaults to dark). */
 .graph .MafsView {
   --mafs-bg: #ffffff;
-  --mafs-fg: #1f2933;
-  --mafs-line-color: #e4e9ef;
-  --mafs-origin-color: #7b8794;
+  --mafs-fg: #12302a;
+  --mafs-line-color: #e3efe8;
+  --mafs-origin-color: #8aa79d;
 }

@@ -1,17 +1,25 @@
-import { LessonList } from "@/components/LessonList";
+import Link from "next/link";
+import { HeroDemo } from "@/components/HeroDemo";
+import { LessonList, StreakBadge } from "@/components/LessonList";
 
 export default function Home() {
   return (
     <main className="home">
+      <nav className="brand" aria-label="See the Math">
+        <Link href="/" className="wordmark">
+          See the <span>Math</span>
+        </Link>
+        <StreakBadge />
+      </nav>
       <header className="hero">
-        <p className="eyebrow">See the Math</p>
         <h1>Maths you can see and touch.</h1>
-        <p>Short lessons, 3 minutes or less, one idea per screen. Drag, slide and watch the maths happen.</p>
+        <p>Three-minute lessons, one idea at a time. You move things, the maths answers back.</p>
       </header>
+      <HeroDemo />
       <LessonList />
       <footer className="note">
-        A learning tool built with ADHD learners in mind. It is not a medical or treatment tool. Your progress stays in
-        this browser.
+        Built with ADHD learners in mind. A learning tool, not a medical or treatment tool. Your progress stays in this
+        browser and is never sent anywhere.
       </footer>
     </main>
   );

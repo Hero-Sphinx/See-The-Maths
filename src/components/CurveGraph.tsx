@@ -15,14 +15,15 @@ interface Props {
   /** Distance to the second point of the secant line. Omit to hide the secant. */
   h?: number;
   showTangent?: boolean;
+  height?: number;
 }
 
-export function CurveGraph({ f, x, onX, h, showTangent }: Props) {
+export function CurveGraph({ f, x, onX, h, showTangent, height = 320 }: Props) {
   const p: [number, number] = [x, f(x)];
   const tangent = tangentAt(f, x);
   return (
     <div className="graph" aria-hidden="true">
-      <Mafs viewBox={{ x: [-2.6, 2.6], y: [-1, 4.6] }} preserveAspectRatio={false} height={320} pan={false} zoom={false}>
+      <Mafs viewBox={{ x: [-2.6, 2.6], y: [-1, 4.6] }} preserveAspectRatio={false} height={height} pan={false} zoom={false}>
         <Coordinates.Cartesian subdivisions={false} />
         <Plot.OfX y={f} color="var(--ink)" weight={3} />
         {h !== undefined && (

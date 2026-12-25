@@ -38,13 +38,17 @@ export function Quiz({ questions, mode, onDone }: Props) {
       <div className={styles.options} role="group" aria-label="Answers">
         {q.options.map((option, i) => {
           let state = "";
+          let mark = "";
           if (answered && mode === "check") {
-            if (i === q.correctIndex) state = styles.right;
-            else if (i === chosen) state = styles.wrong;
-          } else if (answered && i === chosen) state = styles.picked;
+            if (i === q.correctIndex) [state, mark] = [styles.right, "✓"];
+            else if (i === chosen) [state, mark] = [styles.wrong, "✕"];
+            else state = styles.faded;
+          } else if (answered && i === chosen) [state, mark] = [styles.picked, "•"];
+          else if (answered) state = styles.faded;
           return (
             <button key={option} type="button" className={`${styles.option} ${state}`} onClick={() => choose(i)} disabled={answered}>
-              {option}
+              <span className={styles.mark} aria-hidden="true">{mark}</span>
+              <span>{option}</span>
             </button>
           );
         })}
