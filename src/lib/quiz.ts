@@ -32,3 +32,20 @@ export const DERIVATIVE_CHECK: Question[] = [
     explain: "At the bottom of the bowl, x = 0, the tangent line is flat.",
   },
 ];
+
+export const LIMIT_CHECK: Question[] = [
+  {
+    id: "meaning",
+    prompt: "“The limit of f(x) as x approaches 1” means…",
+    options: ["the value of f at exactly x = 1", "the value f(x) gets closer to as x gets close to 1", "the biggest value f ever reaches"],
+    correctIndex: 1,
+    explain: "A limit is where f(x) is heading as x sneaks up on 1. It does not need a value at 1 itself.",
+  },
+  {
+    id: "sides",
+    prompt: "From the left f(x) heads to 2, from the right it heads to 3. The limit there…",
+    options: ["is 2", "is 2.5", "does not exist"],
+    correctIndex: 2,
+    explain: "Both sides must head to the same value. They disagree, so there is no limit.",
+  },
+];
