@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LessonDone, LessonTop } from "@/components/LessonTop";
 import { useState } from "react";
 import { LIMIT_X_MAX, LIMIT_X_MIN, LimitGraph } from "@/components/LimitGraph";
 import { Quiz } from "@/components/Quiz";
@@ -38,7 +38,7 @@ function SneakUp({ f, gaps, onCloser }: { f: (x: number) => number; gaps: Gaps; 
               {side === "left" ? "← From the left: halfway closer" : "From the right: halfway closer →"}
             </button>
             <p className="readout" aria-live="polite">
-              x = {formatValue(x)} · f(x) = <strong>{formatValue(f(x))}</strong>
+              At x = {formatValue(x)}, f(x) = <strong>{formatValue(f(x))}</strong>
             </p>
             <p className="hint">{describeGap(gap)}</p>
           </div>
@@ -102,25 +102,17 @@ export function LimitsLesson() {
 
   return (
     <main className="lesson">
-      <header className="lesson-top">
-        <Link href="/" className="back">← Lessons</Link>
-        <ol className="dots" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
-          {STEPS.map((name, i) => (
-            <li key={name} className={i < step ? "done" : i === step ? "now" : ""} title={name} />
-          ))}
-        </ol>
-      </header>
+      <LessonTop steps={STEPS} step={step} />
 
       {step === 0 && (
         <section className="card">
-          <p className="eyebrow">Warm-up · 2 quick questions</p>
+          <p className="tag">Warm-up: 2 quick questions, no pressure</p>
           <Quiz questions={LIMIT_CHECK} mode="pre" onDone={(a) => { setPre(score(LIMIT_CHECK, a)); next(); }} />
         </section>
       )}
 
       {step === 1 && (
         <section className="card">
-          <p className="eyebrow">Step 1</p>
           <h1>A line with a hole in it</h1>
           <p>
             This is f(x) = (x² − 1) ÷ (x − 1). It looks like a straight line, but at x = 1 it would be 0 ÷ 0.
@@ -144,7 +136,6 @@ export function LimitsLesson() {
 
       {step === 2 && (
         <section className="card">
-          <p className="eyebrow">Step 2</p>
           <h1>Sneak up on the hole</h1>
           <p>You can&rsquo;t stand on x = 1, but you can get as close as you like. Move halfway closer from each side.</p>
           <LimitGraph kind="hole" f={holeFn} x={sneakX(gaps)} />
@@ -165,7 +156,7 @@ export function LimitsLesson() {
 
       {step === 3 && (
         <section className="card">
-          <p className="eyebrow">Step 3 · Challenge</p>
+          <p className="tag">Challenge</p>
           <h1>Get f(x) within 0.01 of 2</h1>
           <p>Without standing on x = 1. Use the fine slider.</p>
           <LimitGraph kind="hole" f={holeFn} x={x} onX={moveX} />
@@ -188,7 +179,6 @@ export function LimitsLesson() {
 
       {step === 4 && (
         <section className="card">
-          <p className="eyebrow">Step 4</p>
           <h1>Both sides must agree</h1>
           <p>This graph jumps at x = 1. Sneak up from each side again and compare.</p>
           <LimitGraph kind="jump" f={jumpFn} x={sneakX(jumpGaps)} />
@@ -209,20 +199,13 @@ export function LimitsLesson() {
 
       {step === 5 && (
         <section className="card">
-          <p className="eyebrow">Final check · same 2 questions</p>
+          <p className="tag">Final check: the same 2 questions</p>
           <Quiz questions={LIMIT_CHECK} mode="check" onDone={finish} />
         </section>
       )}
 
       {step === 6 && (
-        <section className="card center">
-          <p className="eyebrow">Lesson done</p>
-          <h1>A limit is where f(x) is heading, from both sides.</h1>
-          <p className="score">
-            Warm-up {pre}/{LIMIT_CHECK.length} → Final {post}/{LIMIT_CHECK.length}
-          </p>
-          <Link href="/" className="primary">Back to lessons</Link>
-        </section>
+        <LessonDone takeaway="A limit is where f(x) is heading, from both sides." pre={pre} post={post} total={LIMIT_CHECK.length} />
       )}
     </main>
   );

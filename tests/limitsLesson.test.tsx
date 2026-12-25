@@ -57,7 +57,7 @@ describe("LimitsLesson", () => {
     click("Next question");
     click("does not exist");
     click("Continue");
-    expect(screen.getByText("Warm-up 0/2 → Final 2/2")).toBeInTheDocument();
+    expect(screen.getByLabelText("Warm-up 0/2 → Final 2/2")).toBeInTheDocument();
   });
 
   it("disables a side once it is extremely close", () => {

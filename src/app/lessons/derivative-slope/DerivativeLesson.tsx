@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LessonDone, LessonTop } from "@/components/LessonTop";
 import { useState } from "react";
 import { CurveGraph, X_MAX, X_MIN } from "@/components/CurveGraph";
 import { Quiz } from "@/components/Quiz";
@@ -54,25 +54,17 @@ export function DerivativeLesson() {
 
   return (
     <main className="lesson">
-      <header className="lesson-top">
-        <Link href="/" className="back">← Lessons</Link>
-        <ol className="dots" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
-          {STEPS.map((name, i) => (
-            <li key={name} className={i < step ? "done" : i === step ? "now" : ""} title={name} />
-          ))}
-        </ol>
-      </header>
+      <LessonTop steps={STEPS} step={step} />
 
       {step === 0 && (
         <section className="card">
-          <p className="eyebrow">Warm-up · 2 quick questions</p>
+          <p className="tag">Warm-up: 2 quick questions, no pressure</p>
           <Quiz questions={DERIVATIVE_CHECK} mode="pre" onDone={(a) => { setPre(score(DERIVATIVE_CHECK, a)); next(); }} />
         </section>
       )}
 
       {step === 1 && (
         <section className="card">
-          <p className="eyebrow">Step 1</p>
           <h1>This is the curve y = x²</h1>
           <p>Drag the green dot along it. Notice where it climbs fast and where it is almost flat.</p>
           <CurveGraph f={f} x={x} onX={setX} />
@@ -83,7 +75,6 @@ export function DerivativeLesson() {
 
       {step === 2 && (
         <section className="card">
-          <p className="eyebrow">Step 2</p>
           <h1>Slope between two points</h1>
           <p>
             The gold line joins your dot to a second point. Its slope is <strong>rise ÷ run</strong>. Slide the gap down
@@ -111,7 +102,7 @@ export function DerivativeLesson() {
 
       {step === 3 && (
         <section className="card">
-          <p className="eyebrow">Step 3 · Challenge {target + 1} of {TARGETS.length}</p>
+          <p className="tag">Challenge {target + 1} of {TARGETS.length}</p>
           <h1>Make the slope {TARGETS[target]}</h1>
           <p>The green line is the tangent. Its slope <em>is</em> the derivative at your dot.</p>
           <CurveGraph f={f} x={x} onX={setX} showTangent />
@@ -134,20 +125,13 @@ export function DerivativeLesson() {
 
       {step === 4 && (
         <section className="card">
-          <p className="eyebrow">Final check · same 2 questions</p>
+          <p className="tag">Final check: the same 2 questions</p>
           <Quiz questions={DERIVATIVE_CHECK} mode="check" onDone={finish} />
         </section>
       )}
 
       {step === 5 && (
-        <section className="card center">
-          <p className="eyebrow">Lesson done</p>
-          <h1>The derivative is the slope of the tangent line.</h1>
-          <p className="score">
-            Warm-up {pre}/{DERIVATIVE_CHECK.length} → Final {post}/{DERIVATIVE_CHECK.length}
-          </p>
-          <Link href="/" className="primary">Back to lessons</Link>
-        </section>
+        <LessonDone takeaway="The derivative is the slope of the tangent line." pre={pre} post={post} total={DERIVATIVE_CHECK.length} />
       )}
     </main>
   );
