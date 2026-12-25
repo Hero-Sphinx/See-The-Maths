@@ -16,7 +16,14 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/derivative-slope",
     ready: true,
   },
-  { id: "limits", title: "Limits: getting closer", idea: "Sneak up on a value without touching it.", minutes: 3, href: "#", ready: false },
+  {
+    id: "limits",
+    title: "Limits: getting closer",
+    idea: "Sneak up on a value without touching it.",
+    minutes: 3,
+    href: "/lessons/limits",
+    ready: true,
+  },
   { id: "chain-rule", title: "The chain rule", idea: "Two machines, one after the other.", minutes: 3, href: "#", ready: false },
   { id: "area", title: "Area under a curve", idea: "Fill it with rectangles, then make them thinner.", minutes: 3, href: "#", ready: false },
 ];
