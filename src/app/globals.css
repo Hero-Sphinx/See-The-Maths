@@ -69,6 +69,15 @@ a { color: var(--emerald-dark); }
 .hint { color: var(--muted); margin: 0; }
 .win { background: var(--emerald-soft); border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0; }
 .score { font-size: 1.4rem; font-weight: 700; color: var(--emerald-dark); }
+.secondary {
+  background: #fff; color: var(--emerald-dark); border: 2px solid var(--emerald); border-radius: 12px;
+  padding: 0.6rem 0.9rem; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: inherit; width: 100%;
+}
+.secondary:hover:not(:disabled) { background: var(--emerald-soft); }
+.secondary:disabled { border-color: var(--line); color: var(--muted); cursor: default; }
+.sneak { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+.sneak-side { display: flex; flex-direction: column; gap: 0.3rem; }
+@media (min-width: 560px) { .sneak { grid-template-columns: 1fr 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
