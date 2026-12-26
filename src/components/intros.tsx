@@ -2,6 +2,8 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { createContext, useContext } from "react";
+import { DIGITS, strokePath } from "@/lib/tracing";
+import { Thing, type ThingKind } from "./Things";
 
 /** Seconds between the three beats of an intro drawing. */
 export const BEAT = 1.7;
@@ -72,6 +74,15 @@ const Box = ({ x, y, w, h, beat, extra = 0, fill = "gold" }: { x: number; y: num
     <rect x={x} y={y} width={w} height={h} className={`pop f-${fill} strip`} />
   </Part>
 );
+/** A counting object (apple, cookie …) that pops in, with an optional number tag. */
+const Obj = ({ x, y, beat, extra = 0, kind, size = 32, n }: { x: number; y: number; beat: number; extra?: number; kind: ThingKind; size?: number; n?: number }) => (
+  <Part beat={beat} extra={extra}>
+    <Thing kind={kind} x={x} y={y} size={size} n={n} className="pop" />
+  </Part>
+);
+/** A digit's strokes as one path, placed at (x, y) and scaled from the 100 × 140 writing box. */
+const digitPath = (d: string, x: number, y: number, k: number) =>
+  DIGITS[d].map((stroke) => strokePath(stroke.map((p) => ({ x: x + p.x * k, y: y + p.y * k })))).join(" ");
 const hopArc = (a: number, b: number, y: number, h = 22) => `M${a} ${y} Q${(a + b) / 2} ${y - h} ${b} ${y}`;
 
 export interface Intro {
@@ -574,13 +585,13 @@ export const INTROS = {
   count: {
     title: "Count each one once",
     hook: "Counting snacks, steps, or friends at a party.",
-    beats: ["A box with 10 spaces: 5 on top, 5 below.", "Put in apples: 1, 2, 3, 4, 5 fills the top row.", "2 more makes 7."],
-    alt: "A ten frame. Five gold dots fill the top row and two more sit in the bottom row, with 7 written beside it.",
+    beats: ["A box with 10 spaces: 5 on top, 5 below.", "Put in apples: 1, 2, 3, 4, 5 fills the top row.", "6, 7: the last number says how many. 7 apples."],
+    alt: "A ten frame. Five apples numbered 1 to 5 fill the top row and apples 6 and 7 sit in the bottom row, with 7 written beside it.",
     picture: (
       <>
         <Ink d={gridPath(60, 40, 5, 2, 40)} beat={0} />
-        {[0, 1, 2, 3, 4].map((i) => <Dot key={i} x={80 + i * 40} y={60} beat={1} extra={0.2 * i} tone="gold" r={13} />)}
-        {[0, 1].map((i) => <Dot key={i} x={80 + i * 40} y={100} beat={2} extra={0.25 * i} tone="gold" r={13} />)}
+        {[0, 1, 2, 3, 4].map((i) => <Obj key={i} x={80 + i * 40} y={61} beat={1} extra={0.2 * i} kind="apple" size={30} n={i + 1} />)}
+        {[0, 1].map((i) => <Obj key={i} x={80 + i * 40} y={101} beat={2} extra={0.25 * i} kind="apple" size={30} n={i + 6} />)}
         <Words x={290} y={92} beat={2} extra={0.7} size={30} tone="emerald">7</Words>
       </>
     ),
@@ -589,14 +600,45 @@ export const INTROS = {
   "more-less": {
     title: "Line them up to compare",
     hook: "Is there a cookie for everyone?",
-    beats: ["5 gold dots in a row.", "3 green dots under them, lined up.", "2 gold dots have no partner: gold has more."],
-    alt: "A row of five gold dots above three green dots. Dashed lines pair them up and the two extra gold dots are labelled 2 more.",
+    beats: ["5 apples in a row.", "3 pears under them, lined up.", "2 apples have no partner: more apples."],
+    alt: "A row of five apples above three pears. Dashed lines pair them up and the two extra apples are labelled 2 more.",
     picture: (
       <>
-        {[0, 1, 2, 3, 4].map((i) => <Dot key={i} x={60 + i * 48} y={55} beat={0} extra={0.15 * i} tone="gold" r={14} />)}
-        {[0, 1, 2].map((i) => <Dot key={i} x={60 + i * 48} y={125} beat={1} extra={0.15 * i} r={14} />)}
+        {[0, 1, 2, 3, 4].map((i) => <Obj key={i} x={60 + i * 48} y={52} beat={0} extra={0.15 * i} kind="apple" size={34} n={i + 1} />)}
+        {[0, 1, 2].map((i) => <Obj key={i} x={60 + i * 48} y={128} beat={1} extra={0.15 * i} kind="pear" size={34} n={i + 1} />)}
         {[0, 1, 2].map((i) => <Ink key={i} d={`M${60 + i * 48} 72 V108`} beat={2} extra={0.1 * i} tone="muted" dashed />)}
         <Words x={228} y={130} beat={2} extra={0.6} size={18} tone="gold-ink">2 more</Words>
+      </>
+    ),
+  },
+
+  "write-1-5": {
+    title: "Numbers start at the top",
+    hook: "Writing your age on a birthday card.",
+    beats: ["Put your finger on the green dot at the top.", "Follow the dots straight down: that is a 1.", "1 star. A number tells you how many."],
+    alt: "Handwriting lines with a dotted number 1. A green start dot sits at the top, the 1 is drawn in, and one star with the tag 1 sits beside it.",
+    picture: (
+      <>
+        <Ink d="M30 30 H180 M30 124.5 H180" beat={0} tone="muted" />
+        <Ink d="M30 77 H180" beat={0} extra={0.2} tone="muted" dashed />
+        <Dot x={30 + 34 * 0.86} y={17 + 38 * 0.86} beat={0} extra={0.5} r={7} />
+        <Ink d={digitPath("1", 30, 17, 0.86)} beat={1} />
+        <Obj x={250} y={92} beat={2} kind="star" size={56} n={1} />
+      </>
+    ),
+  },
+
+  "write-6-10": {
+    title: "10 is a 1 and a 0",
+    hook: "Holding up all your fingers: that is 10.",
+    beats: ["Write a 1 first.", "Then a 0 right next to it.", "10 things: two rows of 5."],
+    alt: "Handwriting lines with the number 10 written in: a 1 then a 0. Beside it, ten balls in two rows of five.",
+    picture: (
+      <>
+        <Ink d="M10 30 H164 M10 124.5 H164" beat={0} tone="muted" />
+        <Ink d={digitPath("1", 10, 17, 0.86)} beat={0} extra={0.3} />
+        <Ink d={digitPath("0", 76, 17, 0.86)} beat={1} />
+        {Array.from({ length: 10 }, (_, i) => <Obj key={i} x={180 + (i % 5) * 29} y={i < 5 ? 70 : 108} beat={2} extra={0.06 * i} kind="ball" size={27} />)}
       </>
     ),
   },
@@ -604,12 +646,12 @@ export const INTROS = {
   "add-10": {
     title: "Adding puts groups together",
     hook: "3 marbles in one hand and 4 in the other.",
-    beats: ["3 gold dots and 4 green dots.", "Push the two groups together.", nb("Count them all: 3 + 4 = 7.")],
-    alt: "Three gold dots on the left and four green dots on the right, with arrows pointing together and 3 + 4 = 7 below.",
+    beats: ["3 apples and 4 pears.", "Push the two groups together.", nb("Count them all: 3 + 4 = 7.")],
+    alt: "Three apples on the left and four pears on the right, with arrows pointing together and 3 + 4 = 7 below.",
     picture: (
       <>
-        {[[40, 60], [72, 60], [56, 92]].map(([x, y], i) => <Dot key={i} x={x} y={y} beat={0} extra={0.15 * i} tone="gold" r={13} />)}
-        {[[240, 60], [272, 60], [240, 92], [272, 92]].map(([x, y], i) => <Dot key={i} x={x} y={y} beat={0} extra={0.5 + 0.15 * i} r={13} />)}
+        {[[40, 60], [72, 60], [56, 94]].map(([x, y], i) => <Obj key={i} x={x} y={y} beat={0} extra={0.15 * i} kind="apple" size={30} n={i + 1} />)}
+        {[[240, 60], [272, 60], [240, 94], [272, 94]].map(([x, y], i) => <Obj key={i} x={x} y={y} beat={0} extra={0.5 + 0.15 * i} kind="pear" size={30} n={i + 1} />)}
         <Ink d="M100 76 H140 M132 68 L142 76 L132 84" beat={1} tone="muted" />
         <Ink d="M215 76 H175 M183 68 L173 76 L183 84" beat={1} extra={0.2} tone="muted" />
         <Words x={158} y={150} beat={2} size={28} tone="emerald">3 + 4 = 7</Words>
@@ -619,12 +661,12 @@ export const INTROS = {
 
   "take-away": {
     title: "Take away, then count what is left",
-    hook: "Eating 3 of your 9 grapes.",
-    beats: ["9 dots.", "Cross out 3 of them.", nb("6 are left: 9 − 3 = 6.")],
-    alt: "Nine gold dots in two rows. The last three are crossed out in red, and 9 − 3 = 6 is written below.",
+    hook: "Eating 3 of your 9 cookies.",
+    beats: ["9 cookies.", "Eat 3 of them.", nb("6 are left: 9 − 3 = 6.")],
+    alt: "Nine cookies in two rows. The last three are crossed out in red, and 9 − 3 = 6 is written below.",
     picture: (
       <>
-        {Array.from({ length: 9 }, (_, i) => <Dot key={i} x={60 + (i % 5) * 50} y={i < 5 ? 45 : 95} beat={0} extra={0.08 * i} tone="gold" r={14} />)}
+        {Array.from({ length: 9 }, (_, i) => <Obj key={i} x={60 + (i % 5) * 50} y={i < 5 ? 45 : 95} beat={0} extra={0.08 * i} kind="cookie" size={34} />)}
         {[6, 7, 8].map((i, k) => <Ink key={i} d={`M${60 + (i % 5) * 50 - 14} 81 L${60 + (i % 5) * 50 + 14} 109 M${60 + (i % 5) * 50 + 14} 81 L${60 + (i % 5) * 50 - 14} 109`} beat={1} extra={0.25 * k} tone="wrong" />)}
         <Words x={160} y={160} beat={2} size={28} tone="emerald">9 − 3 = 6</Words>
       </>
