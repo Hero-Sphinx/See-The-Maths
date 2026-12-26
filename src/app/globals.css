@@ -365,3 +365,22 @@ html[data-intro-seen] .site-intro { display: none; }
 }
 .focus-nudge p { margin: 0 0 0.6rem; }
 @keyframes nudge-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Handwriting pad (Kindergarten writing lessons). */
+.trace { display: grid; justify-items: center; gap: 0.4rem; }
+.trace-pad {
+  width: 100%; height: auto; background: var(--sheet); border: 2px solid var(--line); border-radius: var(--radius-control);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
+}
+.trace-line { stroke: var(--line); stroke-width: 1.2; }
+.trace-line.mid { stroke-dasharray: 4 4; }
+.trace-line.base { stroke: #9bb8ad; stroke-width: 1.6; }
+.trace-guide { fill: none; stroke: #b7cdc4; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.1 6; }
+.trace-done { fill: none; stroke: var(--emerald); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.trace-ink { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; pointer-events: none; }
+.trace-demo { fill: none; stroke: var(--gold-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: trace-draw 1.2s ease-in-out both; pointer-events: none; }
+@keyframes trace-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.trace-start circle { fill: var(--emerald); stroke: #fff; stroke-width: 2; animation: trace-pulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.trace-start text { fill: #fff; font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 10px; pointer-events: none; }
+@keyframes trace-pulse { 50% { transform: scale(1.18); } }
+.trace-things { max-width: 260px; }
