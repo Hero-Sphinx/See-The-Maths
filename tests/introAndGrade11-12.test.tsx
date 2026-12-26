@@ -4,6 +4,7 @@ import { LogLesson } from "@/app/lessons/logarithms/LogLesson";
 import { TransformLesson } from "@/app/lessons/transformations/TransformLesson";
 import { LessonIntro } from "@/components/LessonIntro";
 import { INTROS } from "@/components/intros";
+import { LESSONS, levelInfo } from "@/lib/lessons";
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -39,10 +40,26 @@ describe("LessonIntro", () => {
     expect(screen.getByText("the lesson")).toBeInTheDocument();
   });
 
-  it("has an intro for every ready lesson", () => {
-    for (const id of ["balance", "lines", "limits", "derivative-slope", "transformations", "logarithms"]) {
-      expect(INTROS[id as keyof typeof INTROS].beats).toHaveLength(3);
+  it("has an intro, a hook and a textbook for every ready lesson", () => {
+    for (const lesson of LESSONS.filter((l) => l.ready)) {
+      const intro = INTROS[lesson.id as keyof typeof INTROS];
+      expect(intro, lesson.id).toBeDefined();
+      expect(intro.beats).toHaveLength(3);
+      expect(intro.hook.length).toBeGreaterThan(10);
+      expect(levelInfo(lesson.level).textbook.url).toMatch(/^https:\/\/openstax\.org\/details\/books\//);
     }
+  });
+
+  it("lets you tap a beat to see that part again", () => {
+    render(
+      <LessonIntro id="balance">
+        <p>the lesson</p>
+      </LessonIntro>,
+    );
+    const first = screen.getByRole("button", { name: /weigh the same/ });
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("link", { name: /Elementary Algebra 2e/ })).toHaveAttribute("href", "https://openstax.org/details/books/elementary-algebra-2e");
   });
 });
 
