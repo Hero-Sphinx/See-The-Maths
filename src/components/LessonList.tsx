@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { LevelId } from "@/lib/lessons";
-import { DEFAULT_LEVEL, LEVELS, isLevelId, lessonsFor, levelInfo } from "@/lib/lessons";
+import { BANDS, DEFAULT_LEVEL, LEVELS, isLevelId, lessonsFor, levelInfo } from "@/lib/lessons";
 import { STORAGE_KEY, currentStreak, parseProgress } from "@/lib/progress";
 
 export const LEVEL_KEY = "see-the-math:level:v1";
@@ -69,21 +69,28 @@ export function LessonList() {
   return (
     <section id="levels" aria-labelledby="levels-title" className="levels-section">
       <h2 id="levels-title" className="path-title">Pick your level</h2>
-      <div className="levels" role="group" aria-label="Level">
-        {LEVELS.map((l) => (
-          <button key={l.id} type="button" className="level" aria-pressed={l.id === level} onClick={() => setLevel(l.id)}>
-            {l.name}
-          </button>
+      <div className="bands">
+        {BANDS.map((band) => (
+          <div key={band} className="band" role="group" aria-label={band}>
+            <p className="band-name" aria-hidden="true">{band}</p>
+            <div className="levels">
+              {LEVELS.filter((l) => l.band === band).map((l) => (
+                <button key={l.id} type="button" className="level" aria-label={l.name} aria-pressed={l.id === level} onClick={() => setLevel(l.id)}>
+                  {l.short}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
-      <p className="level-covers">{info.covers}</p>
+      <p className="level-covers"><strong>{info.name}:</strong> {info.covers}</p>
 
       <h2 className="path-title">
         {info.name} path{ready.length > 0 && `: ${done} of ${ready.length} done`}
       </h2>
       {ready.length === 0 && (
         <p className="level-empty">
-          Lessons for {info.name} are on the way. Here is what is coming. Until then, try Basic algebra or Grade 10.
+          Lessons for {info.name} are on the way. Here is what is coming. Until then, try another level.
         </p>
       )}
       <ol className="path">

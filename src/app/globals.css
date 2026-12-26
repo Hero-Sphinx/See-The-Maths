@@ -329,3 +329,39 @@ html[data-intro-seen] .site-intro { display: none; }
 
 /* Pictures for the extension lessons. */
 .pic { display: block; width: 100%; max-width: 420px; margin: 0.5rem auto; height: auto; }
+
+/* Level picker in bands: Early years / 3–5 / 6–8 / High school. */
+.bands { display: grid; gap: 0.6rem; margin-bottom: 0.75rem; }
+.band { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 0.5rem; }
+.band-name { margin: 0; font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+.band .levels { margin: 0; }
+.band .level { min-width: 2.75rem; min-height: 44px; padding: 0.45rem 0.8rem; }
+@media (max-width: 380px) { .band { grid-template-columns: 1fr; gap: 0.25rem; } }
+.pic.small { max-width: 240px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.pair .pic { margin: 0; }
+
+/* Lesson tools row: Read aloud + Focus helper. */
+.lesson-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 0.5rem; }
+.lesson-tools .read-aloud { align-self: auto; }
+.focus-helper { display: contents; }
+.focus-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.focus-panel {
+  flex-basis: 100%; background: var(--sheet); border: 2px solid var(--emerald); border-radius: 16px;
+  padding: 0.9rem 1rem; box-shadow: var(--shadow-sheet);
+}
+.focus-panel p, .focus-panel ul { margin: 0 0 0.6rem; }
+.focus-panel ul { padding-left: 1.2rem; color: var(--muted); }
+.focus-title { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--emerald-dark); }
+.focus-status { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }
+.focus-status.wrongish { flex-basis: 100%; background: var(--wrong-soft); color: var(--ink); border-radius: 12px; padding: 0.5rem 0.75rem; }
+.focus-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); }
+.focus-dot.calibrating { background: #9bb8ad; }
+.focus-dot.drifting, .focus-dot.away { background: var(--gold); }
+.focus-nudge {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 40;
+  width: min(92vw, 460px); background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 18px;
+  padding: 0.9rem 1rem; box-shadow: 0 10px 30px rgba(18, 48, 42, 0.18); animation: nudge-in 0.4s ease;
+}
+.focus-nudge p { margin: 0 0 0.6rem; }
+@keyframes nudge-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
