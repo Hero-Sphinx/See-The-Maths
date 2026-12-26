@@ -18,6 +18,8 @@ describe("Focus helper", () => {
     click("Focus helper");
     expect(screen.getByRole("dialog", { name: "Focus helper" })).toBeInTheDocument();
     expect(screen.getByText(/Nothing is recorded or sent anywhere/)).toBeInTheDocument();
+    expect(screen.getByText(/phone check you can switch on\. It is an early test/)).toBeInTheDocument();
+    expect(window.sessionStorage.getItem("see-the-math:focus-phone")).toBeNull();
     expect(getUserMedia).not.toHaveBeenCalled();
     click("Not now");
     expect(screen.queryByRole("dialog")).toBeNull();
