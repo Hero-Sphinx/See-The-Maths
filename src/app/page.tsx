@@ -20,7 +20,7 @@ export default function Home() {
       <header className="hero">
         <h1>Maths you can see and touch.</h1>
         <p>
-          Twenty-five three-minute lessons, one idea at a time, from basic algebra to calculus. You move things, the maths answers
+          Forty-three three-minute lessons, one idea at a time, from counting in Kindergarten to calculus. You move things, the maths answers
           back.
         </p>
         <div className="hero-actions">
@@ -33,7 +33,7 @@ export default function Home() {
       <LessonList />
       <footer className="note">
         Built with ADHD learners in mind. A learning tool, not a medical or treatment tool. Your progress and answers stay in this
-        browser. We only count anonymous page visits (no cookies, no names) to see which lessons get used.
+        browser. We only count anonymous page visits (no cookies, no names) to see which lessons get used. The optional Focus helper uses the camera only on this device and never records or sends video.
       </footer>
     </main>
   );

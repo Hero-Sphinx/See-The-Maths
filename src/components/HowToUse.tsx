@@ -5,8 +5,8 @@ export function HowToUse() {
       <h2 id="how-title">How to use See the Math</h2>
       <ol className="how-steps">
         <li>
-          <strong>Pick your level.</strong> Basic algebra, Grade 10, Grade 11, Grade 12 / Pre-calculus or Calculus. Not
-          sure? Start with Basic algebra.
+          <strong>Pick your level.</strong> Kindergarten to Grade 12, or Calculus. Not sure? Pick the grade you are in, or
+          one below it to warm up. Young learners can tap &ldquo;Read it to me&rdquo; on any screen.
         </li>
         <li>
           <strong>Press Start on lesson 1.</strong> Each lesson takes about 3 minutes and shows one step at a time. The bar
