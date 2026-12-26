@@ -117,3 +117,55 @@ export const LOG_CHECK: Question[] = [
     explain: "A logarithm is the power: 3 to the power 2 is 9.",
   },
 ];
+
+const q = (id: string, prompt: string, options: string[], correctIndex: number, explain: string): Question => ({ id, prompt, options, correctIndex, explain });
+
+export const LIKE_TERMS_CHECK: Question[] = [
+  q("simplify", "Simplify 2x + 5 + 3x.", ["5x + 5", "10x", "2x + 8"], 0, "Put the x's together (2x + 3x = 5x) and keep the 5: 5x + 5."),
+  q("like", "Which two are like terms?", ["3x and 5x", "3x and 5", "x and x²"], 0, "Like terms have the same letter part. 3x and 5x are both x-terms."),
+];
+
+export const BOTH_SIDES_CHECK: Question[] = [
+  q("first", "To solve 4x + 1 = x + 7, a good first move is…", ["take x from both sides", "add 4x to both sides", "take 1 from the right side only"], 0, "Taking x from both sides leaves 3x + 1 = 7, with x on one side only."),
+  q("value", "If 3x = x + 8, then x is…", ["2", "4", "8"], 1, "Take x from both sides: 2x = 8, so x = 4."),
+];
+
+export const SYSTEMS_CHECK: Question[] = [
+  q("meaning", "The solution of two line equations is…", ["the point where the lines cross", "the steeper line", "where each line meets the y-axis"], 0, "The crossing point is the one (x, y) that makes both equations true."),
+  q("parallel", "Lines y = 2x + 1 and y = 2x − 3…", ["never meet", "meet at (0, 0)", "meet twice"], 0, "Same slope, different starting heights: they are parallel and never cross."),
+];
+
+export const QUADRATICS_CHECK: Question[] = [
+  q("square", "If x = −3, what is x²?", ["−9", "9", "−6"], 1, "(−3) × (−3) = 9. Squaring a negative gives a positive."),
+  q("zeros", "y = x² − 4 crosses the x-axis at…", ["x = 4 only", "x = 2 and x = −2", "x = −4"], 1, "x² − 4 = 0 when x² = 4, so x = 2 or x = −2."),
+];
+
+export const FUNCTIONS_CHECK: Question[] = [
+  q("value", "f(x) = 3x − 1. What is f(2)?", ["5", "6", "1"], 0, "Put 2 in for x: 3 × 2 − 1 = 5."),
+  q("not", "Which list of (input, output) pairs is NOT a function?", ["(1, 2), (2, 3), (3, 4)", "(1, 5), (2, 5), (3, 5)", "(1, 2), (1, 3), (2, 4)"], 2, "Input 1 gives two different outputs (2 and 3), so it is not a function."),
+];
+
+export const EXPONENTIAL_CHECK: Question[] = [
+  q("double", "Something doubles every day, starting at 1. On day 5 it is…", ["10", "32", "25"], 1, "1, 2, 4, 8, 16, 32: five doublings make 32."),
+  q("long", "Which grows faster in the long run?", ["+100 each day", "× 2 each day", "they grow the same"], 1, "Multiplying always overtakes adding in the end, however big the amount added."),
+];
+
+export const POLYNOMIALS_CHECK: Question[] = [
+  q("cubic", "For y = x³, as x gets very big, y…", ["goes up", "goes down", "levels off"], 0, "Odd degree with a positive leading number: the right end goes up."),
+  q("ends", "Which graph has both ends pointing up?", ["y = x⁴ − x²", "y = x³", "y = −x²"], 0, "Even degree with a positive leading number: both ends point up."),
+];
+
+export const UNIT_CIRCLE_CHECK: Question[] = [
+  q("sin", "On the unit circle, sin θ is the point's…", ["height (y)", "distance across (x)", "angle"], 0, "The point is (cos θ, sin θ), so sin θ is its height."),
+  q("cos0", "cos 0° equals…", ["0", "1", "−1"], 1, "At 0° the point is (1, 0), so cos 0° = 1."),
+];
+
+export const CHAIN_CHECK: Question[] = [
+  q("gears", "Gear A turns B 2 times as fast, and B turns C 5 times as fast. C turns ___ as fast as A.", ["7 times", "10 times", "2.5 times"], 1, "Rates multiply: 2 × 5 = 10."),
+  q("apply", "Using the chain rule, the slope of y = (2x)² at x = 1 is…", ["4", "8", "2"], 1, "Outside: 2·(2x) = 4 at x = 1. Inside: 2. Multiply: 4 × 2 = 8."),
+];
+
+export const AREA_CHECK: Question[] = [
+  q("thin", "Using more, thinner rectangles makes the estimate…", ["closer to the true area", "always bigger", "always zero"], 0, "Thinner rectangles leave smaller gaps, so the total gets closer to the true area."),
+  q("flat", "The area under y = 2 from x = 0 to x = 3 is…", ["5", "6", "3"], 1, "It is a rectangle 3 wide and 2 tall: 3 × 2 = 6."),
+];
