@@ -1,5 +1,7 @@
 import type { Equation } from "@/lib/algebra";
 import { formatLeft, formatNumber } from "@/lib/algebra";
+import { formatCollected } from "@/lib/likeTerms";
+import type { TwoSided } from "@/lib/twoSided";
 
 interface Props {
   eq: Equation;
@@ -46,11 +48,14 @@ function Pan({ cx, top, xs, units, label }: { cx: number; top: number; xs: numbe
   );
 }
 
-/**
- * A balance scale for a·x + b = c. Gold boxes are x's, green dots are 1's.
- * It is a picture only: the equation is always also written out in text next to it.
- */
-export function Balance({ eq, tilt = 0 }: Props) {
+interface Side {
+  xs: number;
+  units: number;
+  label: string;
+}
+
+/** The scale itself, for any two sides. Picture only. */
+function Scale({ left: l, right: r, tilt = 0 }: { left: Side; right: Side; tilt?: number }) {
   const rad = (tilt * Math.PI) / 180;
   const dx = Math.cos(rad) * ARM;
   const dy = Math.sin(rad) * ARM;
@@ -62,8 +67,8 @@ export function Balance({ eq, tilt = 0 }: Props) {
         <polygon points={`${PIVOT.x},${PIVOT.y} ${PIVOT.x - 26},${H - 8} ${PIVOT.x + 26},${H - 8}`} fill="var(--line)" stroke="var(--muted)" strokeWidth={2} />
         <g>
           <line x1={left.x} y1={left.y} x2={right.x} y2={right.y} stroke="var(--ink)" strokeWidth={5} strokeLinecap="round" />
-          <Pan cx={left.x} top={left.y} xs={eq.a} units={eq.b} label={formatLeft(eq)} />
-          <Pan cx={right.x} top={right.y} xs={0} units={eq.c} label={formatNumber(eq.c)} />
+          <Pan cx={left.x} top={left.y} xs={l.xs} units={l.units} label={l.label} />
+          <Pan cx={right.x} top={right.y} xs={r.xs} units={r.units} label={r.label} />
         </g>
         <circle cx={PIVOT.x} cy={PIVOT.y} r={6} fill="var(--ink)" />
       </svg>
@@ -71,5 +76,29 @@ export function Balance({ eq, tilt = 0 }: Props) {
         <span className="key-x">x</span> = one x &nbsp; <span className="key-1" /> = one 1
       </p>
     </div>
+  );
+}
+
+/**
+ * A balance scale for a·x + b = c. Gold boxes are x's, green dots are 1's.
+ * It is a picture only: the equation is always also written out in text next to it.
+ */
+export function Balance({ eq, tilt = 0 }: Props) {
+  return (
+    <Scale
+      tilt={tilt}
+      left={{ xs: eq.a, units: eq.b, label: formatLeft(eq) }}
+      right={{ xs: 0, units: eq.c, label: formatNumber(eq.c) }}
+    />
+  );
+}
+
+/** A balance scale with x's allowed on both sides: a·x + b = c·x + d. */
+export function BalanceBoth({ e }: { e: TwoSided }) {
+  return (
+    <Scale
+      left={{ xs: e.a, units: e.b, label: formatCollected(e.a, e.b) }}
+      right={{ xs: e.c, units: e.d, label: formatCollected(e.c, e.d) }}
+    />
   );
 }
