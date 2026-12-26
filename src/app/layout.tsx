@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Shantell_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 // Atkinson Hyperlegible: designed for readability (clear letter shapes, e.g. l / I / 1 differ). Used for all body text.
@@ -16,8 +17,12 @@ export const viewport: Viewport = { themeColor: "#0b6b4b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${hand.variable}`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: /intro-seen.js may add data-intro-seen to <html> before React loads.
+    <html lang="en" className={`${body.variable} ${hand.variable}`} suppressHydrationWarning>
+      <body>
+        <Script src="/intro-seen.js" strategy="beforeInteractive" />
+        {children}
+      </body>
     </html>
   );
 }

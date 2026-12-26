@@ -2,10 +2,12 @@ import Link from "next/link";
 import { HeroDemo } from "@/components/HeroDemo";
 import { HowToUse } from "@/components/HowToUse";
 import { LessonList, StreakBadge } from "@/components/LessonList";
+import { SiteIntro } from "@/components/SiteIntro";
 
 export default function Home() {
   return (
     <main className="home">
+      <SiteIntro />
       <nav className="brand" aria-label="See the Math">
         <Link href="/" className="wordmark">
           See the <span>Math</span>
@@ -18,7 +20,7 @@ export default function Home() {
       <header className="hero">
         <h1>Maths you can see and touch.</h1>
         <p>
-          Three-minute lessons, one idea at a time, from basic algebra to calculus. You move things, the maths answers
+          Sixteen three-minute lessons, one idea at a time, from basic algebra to calculus. You move things, the maths answers
           back.
         </p>
         <div className="hero-actions">
