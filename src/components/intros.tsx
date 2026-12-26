@@ -61,6 +61,19 @@ const curveY = (x: number) => {
 };
 const strips = (n: number) => Array.from({ length: n }, (_, k) => ({ x: 40 + (250 / n) * k, w: 250 / n, h: 160 - curveY(40 + (250 / n) * k) }));
 
+
+/* Shapes shared by the K–8 intros. */
+const gridPath = (x: number, y: number, cols: number, rows: number, s: number) =>
+  `M${x} ${y} H${x + cols * s} V${y + rows * s} H${x} Z` +
+  Array.from({ length: cols - 1 }, (_, i) => ` M${x + (i + 1) * s} ${y} V${y + rows * s}`).join("") +
+  Array.from({ length: rows - 1 }, (_, i) => ` M${x} ${y + (i + 1) * s} H${x + cols * s}`).join("");
+const Box = ({ x, y, w, h, beat, extra = 0, fill = "gold" }: { x: number; y: number; w: number; h: number; beat: number; extra?: number; fill?: Fill }) => (
+  <Part beat={beat} extra={extra}>
+    <rect x={x} y={y} width={w} height={h} className={`pop f-${fill} strip`} />
+  </Part>
+);
+const hopArc = (a: number, b: number, y: number, h = 22) => `M${a} ${y} Q${(a + b) / 2} ${y - h} ${b} ${y}`;
+
 export interface Intro {
   title: string;
   /** Where a learner meets this outside school: one plain line. */
@@ -555,6 +568,296 @@ export const INTROS = {
         <Ink d={ring(160, 90, 45)} beat={1} extra={0.4} tone="emerald" />
         <Ink d={ring(160, 90, 60)} beat={2} tone="gold" />
         <Ink d={ring(160, 90, 75)} beat={2} extra={0.4} tone="gold" />
+      </>
+    ),
+  },
+  count: {
+    title: "Count each one once",
+    hook: "Counting snacks, steps, or friends at a party.",
+    beats: ["A box with 10 spaces: 5 on top, 5 below.", "Put in apples: 1, 2, 3, 4, 5 fills the top row.", "2 more makes 7."],
+    alt: "A ten frame. Five gold dots fill the top row and two more sit in the bottom row, with 7 written beside it.",
+    picture: (
+      <>
+        <Ink d={gridPath(60, 40, 5, 2, 40)} beat={0} />
+        {[0, 1, 2, 3, 4].map((i) => <Dot key={i} x={80 + i * 40} y={60} beat={1} extra={0.2 * i} tone="gold" r={13} />)}
+        {[0, 1].map((i) => <Dot key={i} x={80 + i * 40} y={100} beat={2} extra={0.25 * i} tone="gold" r={13} />)}
+        <Words x={290} y={92} beat={2} extra={0.7} size={30} tone="emerald">7</Words>
+      </>
+    ),
+  },
+
+  "more-less": {
+    title: "Line them up to compare",
+    hook: "Is there a cookie for everyone?",
+    beats: ["5 gold dots in a row.", "3 green dots under them, lined up.", "2 gold dots have no partner: gold has more."],
+    alt: "A row of five gold dots above three green dots. Dashed lines pair them up and the two extra gold dots are labelled 2 more.",
+    picture: (
+      <>
+        {[0, 1, 2, 3, 4].map((i) => <Dot key={i} x={60 + i * 48} y={55} beat={0} extra={0.15 * i} tone="gold" r={14} />)}
+        {[0, 1, 2].map((i) => <Dot key={i} x={60 + i * 48} y={125} beat={1} extra={0.15 * i} r={14} />)}
+        {[0, 1, 2].map((i) => <Ink key={i} d={`M${60 + i * 48} 72 V108`} beat={2} extra={0.1 * i} tone="muted" dashed />)}
+        <Words x={228} y={130} beat={2} extra={0.6} size={18} tone="gold-ink">2 more</Words>
+      </>
+    ),
+  },
+
+  "add-10": {
+    title: "Adding puts groups together",
+    hook: "3 marbles in one hand and 4 in the other.",
+    beats: ["3 gold dots and 4 green dots.", "Push the two groups together.", nb("Count them all: 3 + 4 = 7.")],
+    alt: "Three gold dots on the left and four green dots on the right, with arrows pointing together and 3 + 4 = 7 below.",
+    picture: (
+      <>
+        {[[40, 60], [72, 60], [56, 92]].map(([x, y], i) => <Dot key={i} x={x} y={y} beat={0} extra={0.15 * i} tone="gold" r={13} />)}
+        {[[240, 60], [272, 60], [240, 92], [272, 92]].map(([x, y], i) => <Dot key={i} x={x} y={y} beat={0} extra={0.5 + 0.15 * i} r={13} />)}
+        <Ink d="M100 76 H140 M132 68 L142 76 L132 84" beat={1} tone="muted" />
+        <Ink d="M215 76 H175 M183 68 L173 76 L183 84" beat={1} extra={0.2} tone="muted" />
+        <Words x={158} y={150} beat={2} size={28} tone="emerald">3 + 4 = 7</Words>
+      </>
+    ),
+  },
+
+  "take-away": {
+    title: "Take away, then count what is left",
+    hook: "Eating 3 of your 9 grapes.",
+    beats: ["9 dots.", "Cross out 3 of them.", nb("6 are left: 9 − 3 = 6.")],
+    alt: "Nine gold dots in two rows. The last three are crossed out in red, and 9 − 3 = 6 is written below.",
+    picture: (
+      <>
+        {Array.from({ length: 9 }, (_, i) => <Dot key={i} x={60 + (i % 5) * 50} y={i < 5 ? 45 : 95} beat={0} extra={0.08 * i} tone="gold" r={14} />)}
+        {[6, 7, 8].map((i, k) => <Ink key={i} d={`M${60 + (i % 5) * 50 - 14} 81 L${60 + (i % 5) * 50 + 14} 109 M${60 + (i % 5) * 50 + 14} 81 L${60 + (i % 5) * 50 - 14} 109`} beat={1} extra={0.25 * k} tone="wrong" />)}
+        <Words x={160} y={160} beat={2} size={28} tone="emerald">9 − 3 = 6</Words>
+      </>
+    ),
+  },
+
+  "place-value": {
+    title: "Tens and ones",
+    hook: "Bundles of 10 pencils, or 10-dollar bills and loonies.",
+    beats: ["A green rod is a ten: 10 cubes stuck together.", "Gold cubes are ones.", nb("3 tens and 4 ones make 34.")],
+    alt: "Three tall green rods of ten and four gold single cubes, labelled 34.",
+    picture: (
+      <>
+        {[0, 1, 2].map((i) => <Box key={i} x={50 + i * 28} y={30} w={18} h={120} beat={0} extra={0.25 * i} fill="emerald" />)}
+        {[0, 1, 2, 3].map((i) => <Box key={i} x={150 + (i % 2) * 24} y={102 + Math.floor(i / 2) * 24} w={18} h={18} beat={1} extra={0.2 * i} />)}
+        <Words x={260} y={90} beat={2} size={38} tone="emerald">34</Words>
+        <Words x={260} y={124} beat={2} extra={0.4} size={16}>30 + 4</Words>
+      </>
+    ),
+  },
+
+  "skip-count": {
+    title: "Hop by the same amount",
+    hook: "Counting nickels, or pairs of socks.",
+    beats: ["A number line from 0 to 30.", "Hop 5 at a time: 5, 10, 15.", "Keep hopping: 20, 25, 30."],
+    alt: "A number line from 0 to 30 with six green hops of 5.",
+    picture: (
+      <>
+        <Ink d="M20 130 H300" beat={0} />
+        {[0, 5, 10, 15, 20, 25, 30].map((v, i) => <Ink key={v} d={`M${30 + v * 8.5} 122 V138`} beat={0} extra={0.05 * i} tone="muted" />)}
+        {[0, 10, 20, 30].map((v) => <Words key={v} x={30 + v * 8.5} y={160} beat={0} extra={0.4} size={14}>{v}</Words>)}
+        {[0, 5, 10].map((v, i) => <Ink key={v} d={hopArc(30 + v * 8.5, 30 + (v + 5) * 8.5, 120, 34)} beat={1} extra={0.3 * i} tone="emerald" />)}
+        {[15, 20, 25].map((v, i) => <Ink key={v} d={hopArc(30 + v * 8.5, 30 + (v + 5) * 8.5, 120, 34)} beat={2} extra={0.3 * i} tone="emerald" />)}
+        <Words x={160} y={50} beat={2} extra={1} size={18} tone="emerald">5, 10, 15, 20, 25, 30</Words>
+      </>
+    ),
+  },
+
+  arrays: {
+    title: "Rows times columns",
+    hook: "Egg cartons, chocolate bars, seats in a cinema.",
+    beats: ["One row of 4 chairs.", "Make 3 rows the same.", nb("3 rows of 4: 3 × 4 = 12.")],
+    alt: "Three rows of four dots each, gold, green and gold, with 3 × 4 = 12 beside them.",
+    picture: (
+      <>
+        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <Dot key={`${r}${c}`} x={50 + c * 40} y={50 + r * 40} beat={r === 0 ? 0 : 1} extra={0.1 * c + (r === 2 ? 0.5 : 0)} tone={r === 1 ? "emerald" : "gold"} r={13} />))}
+        <Words x={260} y={100} beat={2} size={24} tone="emerald">3 × 4 = 12</Words>
+      </>
+    ),
+  },
+
+  fractions: {
+    title: "Equal parts of a whole",
+    hook: "Sharing a pizza or a chocolate bar fairly.",
+    beats: ["A bar cut into 4 equal parts.", "Shade 3 of them.", "3 shaded out of 4 parts is 3/4."],
+    alt: "A bar cut into four equal parts, three of them shaded gold, labelled 3/4.",
+    picture: (
+      <>
+        <Ink d={gridPath(40, 60, 4, 1, 60)} beat={0} />
+        {[0, 1, 2].map((i) => <Box key={i} x={40 + i * 60} y={60} w={60} h={60} beat={1} extra={0.25 * i} />)}
+        <Words x={160} y={160} beat={2} size={30} tone="emerald">3/4</Words>
+      </>
+    ),
+  },
+
+  "equal-fractions": {
+    title: "Same amount, smaller pieces",
+    hook: "Cutting a cake into more slices doesn't change how much cake there is.",
+    beats: ["3/4 of a bar is shaded.", "Cut every quarter in half: now there are 8 parts.", nb("The shading is the same: 3/4 = 6/8.")],
+    alt: "Two bars of the same length. The top has three of four parts shaded; the bottom has six of eight parts shaded, the same amount. 3/4 = 6/8 is written below.",
+    picture: (
+      <>
+        <Ink d={gridPath(40, 30, 4, 1, 60)} beat={0} />
+        {[0, 1, 2].map((i) => <Box key={i} x={40 + i * 60} y={30} w={60} h={40} beat={0} extra={0.4 + 0.15 * i} />)}
+        <Ink d={gridPath(40, 95, 8, 1, 30)} beat={1} />
+        {[0, 1, 2, 3, 4, 5].map((i) => <Box key={i} x={40 + i * 30} y={95} w={30} h={40} beat={2} extra={0.1 * i} fill="emerald" />)}
+        <Words x={160} y={168} beat={2} extra={0.8} size={20} tone="emerald">3/4 = 6/8</Words>
+      </>
+    ),
+  },
+
+  "area-perimeter": {
+    title: "Inside and around",
+    hook: "Carpet for a floor, or fence for a garden.",
+    beats: ["A rectangle 4 long and 3 wide.", "Area counts the squares inside: 12.", "Perimeter walks around the edge: 14."],
+    alt: "A 4 by 3 grid of green squares labelled 12 inside, outlined in thick gold labelled 14 around.",
+    picture: (
+      <>
+        <Ink d={gridPath(60, 30, 4, 3, 36)} beat={0} />
+        {Array.from({ length: 12 }, (_, k) => <Box key={k} x={60 + (k % 4) * 36} y={30 + Math.floor(k / 4) * 36} w={36} h={36} beat={1} extra={0.06 * k} fill="emerald" />)}
+        <Words x={250} y={80} beat={1} extra={0.9} size={18} tone="emerald">12 inside</Words>
+        <Ink d="M60 30 H204 V138 H60 Z" beat={2} tone="gold" />
+        <Words x={250} y={120} beat={2} extra={0.6} size={18} tone="gold-ink">14 around</Words>
+      </>
+    ),
+  },
+
+  decimals: {
+    title: "Tenths and hundredths",
+    hook: "Money: $0.35 is 3 dimes and 5 pennies.",
+    beats: ["The whole grid is 1, cut into 100 squares.", "Each column is one tenth: shade 3.", "Each square is one hundredth: 5 more make 0.35."],
+    alt: "A ten by ten grid. Three columns are shaded green and five more squares gold, labelled 0.35.",
+    picture: (
+      <>
+        <Ink d={gridPath(40, 20, 10, 10, 14)} beat={0} tone="muted" />
+        {[0, 1, 2].map((c) => <Box key={c} x={40 + c * 14} y={20} w={14} h={140} beat={1} extra={0.25 * c} fill="emerald" />)}
+        {[0, 1, 2, 3, 4].map((k) => <Box key={k} x={82} y={20 + k * 14} w={14} h={14} beat={2} extra={0.12 * k} />)}
+        <Words x={250} y={96} beat={2} extra={0.8} size={30} tone="emerald">0.35</Words>
+      </>
+    ),
+  },
+
+  volume: {
+    title: "Layers of cubes",
+    hook: "How many boxes fit in a moving truck.",
+    beats: ["One layer: 3 cubes long, 2 wide = 6 cubes.", "Stack more layers on top.", "4 layers of 6 = 24 cubes."],
+    alt: "Four stacked gold slabs, each one layer of six cubes, labelled 6 × 4 = 24.",
+    picture: (
+      <>
+        {[0, 1, 2, 3].map((z) => (
+          <Part key={z} beat={z === 0 ? 0 : 1} extra={z === 0 ? 0 : 0.3 * z}>
+            <g className="pop">
+              <path d={`M60 ${150 - z * 28} h120 l40 -20 h-120 Z`} className="f-gold" opacity={0.6} />
+              <rect x={60} y={150 - z * 28} width={120} height={28} className="f-gold" stroke="var(--gold-ink)" strokeWidth={1.5} />
+              <path d={`M180 ${150 - z * 28} l40 -20 v28 l-40 20 Z`} className="f-gold-ink" opacity={0.5} />
+            </g>
+          </Part>
+        ))}
+        <Words x={275} y={100} beat={2} size={20} tone="emerald">6 × 4 = 24</Words>
+      </>
+    ),
+  },
+
+  ratios: {
+    title: "Keep the mix the same",
+    hook: "Recipes, paint colours, and map scales.",
+    beats: ["One batch: 2 cups flour, 3 cups milk.", "Make 3 batches the same way.", "2 : 3 becomes 6 : 9. Same taste."],
+    alt: "Three rows, each with two gold squares and three green squares, labelled 6 : 9.",
+    picture: (
+      <>
+        {[0, 1, 2].map((r) => (
+          <g key={r}>
+            {[0, 1].map((i) => <Box key={`a${i}`} x={40 + i * 32} y={30 + r * 44} w={26} h={26} beat={r === 0 ? 0 : 1} extra={0.1 * i + 0.4 * r} />)}
+            {[0, 1, 2].map((i) => <Box key={`b${i}`} x={120 + i * 32} y={30 + r * 44} w={26} h={26} beat={r === 0 ? 0 : 1} extra={0.2 + 0.1 * i + 0.4 * r} fill="emerald" />)}
+          </g>
+        ))}
+        <Words x={270} y={95} beat={2} size={26} tone="emerald">6 : 9</Words>
+      </>
+    ),
+  },
+
+  negatives: {
+    title: "Numbers below zero",
+    hook: "Winter temperatures, and owing money.",
+    beats: ["A number line with 0 in the middle.", "It is 3°. Drop 5 degrees, moving left.", nb("You pass 0 and land on −2.")],
+    alt: "A number line from −5 to 5. A gold arc goes from 3 leftwards past 0 to −2.",
+    picture: (
+      <>
+        <Ink d="M15 120 H305" beat={0} />
+        {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((v, i) => <Ink key={v} d={`M${160 + v * 27} ${v === 0 ? 108 : 113} V${v === 0 ? 132 : 127}`} beat={0} extra={0.04 * i} tone={v === 0 ? "ink" : "muted"} />)}
+        {[-4, -2, 0, 2, 4].map((v) => <Words key={v} x={160 + v * 27} y={150} beat={0} extra={0.5} size={14}>{String(v).replace("-", "−")}</Words>)}
+        <Dot x={241} y={120} beat={1} tone="gold" />
+        <Ink d={hopArc(241, 106, 112, 60)} beat={1} extra={0.3} tone="gold" />
+        <Dot x={106} y={120} beat={2} tone="gold" />
+        <Words x={106} y={60} beat={2} extra={0.3} size={22} tone="emerald">−2</Words>
+      </>
+    ),
+  },
+
+  integers: {
+    title: "Hop right, hop left",
+    hook: "Gaining and losing points in a game.",
+    beats: ["Start at −3 on the number line.", "Adding 5 means 5 hops to the right.", nb("You land on 2: −3 + 5 = 2.")],
+    alt: "A number line. A green dot at −3 with five small green hops to the right ending at 2.",
+    picture: (
+      <>
+        <Ink d="M15 120 H305" beat={0} />
+        {[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((v, i) => <Ink key={v} d={`M${160 + v * 27} ${v === 0 ? 108 : 113} V${v === 0 ? 132 : 127}`} beat={0} extra={0.04 * i} tone={v === 0 ? "ink" : "muted"} />)}
+        {[-4, -2, 0, 2, 4].map((v) => <Words key={v} x={160 + v * 27} y={150} beat={0} extra={0.5} size={14}>{String(v).replace("-", "−")}</Words>)}
+        <Dot x={79} y={120} beat={0} extra={0.7} />
+        {[0, 1, 2, 3, 4].map((k) => <Ink key={k} d={hopArc(79 + k * 27, 106 + k * 27, 112, 20)} beat={1} extra={0.2 * k} tone="emerald" />)}
+        <Dot x={214} y={120} beat={2} tone="gold" />
+        <Words x={160} y={50} beat={2} extra={0.3} size={22} tone="emerald">−3 + 5 = 2</Words>
+      </>
+    ),
+  },
+
+  percent: {
+    title: "Per cent means out of 100",
+    hook: "Sales, phone battery, and test scores.",
+    beats: ["A grid of 100 squares.", "Shade 25 of them.", "25 out of 100 is 25%: a quarter."],
+    alt: "A ten by ten grid with 25 squares shaded green, labelled 25% = 1/4.",
+    picture: (
+      <>
+        <Ink d={gridPath(40, 20, 10, 10, 14)} beat={0} tone="muted" />
+        {[0, 1].map((c) => <Box key={c} x={40 + c * 14} y={20} w={14} h={140} beat={1} extra={0.3 * c} fill="emerald" />)}
+        <Box x={68} y={20} w={14} h={70} beat={1} extra={0.7} fill="emerald" />
+        <Words x={250} y={90} beat={2} size={32} tone="emerald">25%</Words>
+        <Words x={250} y={122} beat={2} extra={0.4} size={18}>= 1/4</Words>
+      </>
+    ),
+  },
+
+  patterns: {
+    title: "A pattern has a rule",
+    hook: "Tables and chairs at a party, or matchstick puzzles.",
+    beats: ["Figure 1 has 3 tiles.", "Each figure adds 2: 5, then 7.", nb("Rule: tiles = 2n + 1.")],
+    alt: "Three rows of tiles: 3, 5 and 7 tiles, each with a gold centre tile. The rule 2n + 1 is written beside them.",
+    picture: (
+      <>
+        {[1, 2, 3].map((n) => (
+          <g key={n}>
+            {Array.from({ length: 2 * n + 1 }, (_, i) => (
+              <Box key={i} x={110 - n * 20 + i * 20} y={20 + (n - 1) * 50} w={18} h={18} beat={n === 1 ? 0 : 1} extra={n === 3 ? 0.6 + 0.05 * i : 0.05 * i} fill={i === n ? "gold" : "emerald"} />
+            ))}
+          </g>
+        ))}
+        <Words x={262} y={92} beat={2} size={26} tone="emerald">2n + 1</Words>
+      </>
+    ),
+  },
+
+  exponents: {
+    title: "Multiply again and again",
+    hook: "Folding paper, doubling followers, computer memory.",
+    beats: ["One sheet of paper.", "Fold it in half: 2 layers. Again: 4. Again: 8.", nb("2 × 2 × 2 = 2³ = 8.")],
+    alt: "Bars getting taller: 1, 2, 4 and 8, labelled 2 cubed = 8.",
+    picture: (
+      <>
+        <Ink d="M30 160 H300" beat={0} tone="muted" />
+        <Box x={40} y={150} w={30} h={10} beat={0} extra={0.3} />
+        {[2, 4, 8].map((v, i) => <Box key={v} x={90 + i * 50} y={160 - v * 15} w={30} h={v * 15} beat={1} extra={0.4 * i} fill="emerald" />)}
+        <Words x={262} y={70} beat={2} size={24} tone="emerald">2³ = 8</Words>
       </>
     ),
   },
