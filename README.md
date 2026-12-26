@@ -29,12 +29,12 @@ No account. Keyboard works everywhere (Tab, arrow keys on sliders, Enter).
 
 ## Lessons
 
-All 43 lessons are ready. From Grade 6 up, each level links to a free OpenStax
+All 45 lessons are ready. From Grade 6 up, each level links to a free OpenStax
 textbook that covers the same topics (OpenStax has none for K to Grade 5).
 
 | Level | Lessons, in order | Free textbook |
 |---|---|---|
-| Kindergarten | Count to 10; More or fewer | none |
+| Kindergarten | Count to 10; More or fewer; Write 1 to 5; Write 6 to 10 | none |
 | Grade 1 | Adding within 10; Take away | none |
 | Grade 2 | Tens and ones; Skip counting | none |
 | Grade 3 | Multiply with arrays; Fractions: equal parts | none |
@@ -65,6 +65,21 @@ that part again. With reduced motion the finished drawing shows at once.
 to me" button. It uses the browser's own voice (Web Speech API), so nothing is
 sent to a server, and maths is read as words ("x squared minus 4"). The button
 is hidden in browsers without speech support.
+
+**Objects that carry numbers.** In the early lessons the counters are small
+drawings (apples, pears, cookies, stars, fish, balls, ducks, balloons) instead
+of plain dots. While a child builds a group, each object shows a number tag
+(1, 2, 3 …), so every thing is counted exactly once and the last tag says how
+many. On "how many?" questions the tags are hidden so they don't give the
+answer away.
+
+**Writing numbers (Kindergarten).** "Write 1 to 5" and "Write 6 to 10" give a
+handwriting pad for each number: a big dotted digit on handwriting lines, a
+pulsing green start dot numbered in stroke order, and the traced part turning
+green. It follows the finger, mouse or pen (pointer events), only counts the
+path in the right order and direction, and forgives a wobbly line. "Show me
+how" plays the number being written; "I wrote it on paper" is the no-drag way
+through. When a number is done, that many objects appear, each with its tag.
 
 **Focus helper (opt-in, uses the camera).** A "Focus helper" button sits
 next to Read it to me in every lesson. After the learner reads a short
@@ -168,6 +183,7 @@ src/lib/likeTerms.ts, twoSided.ts, systems.ts, quadratics.ts, functions.ts,
                          pure maths for the other lessons, one file each
 src/lib/elementary.ts    pure maths for K to Grade 5 (counting, place value, fractions, area, decimals, volume)
 src/lib/middleSchool.ts  pure maths for Grades 6 to 8 (ratios, integers, percent, pattern rules, exponents)
+src/lib/tracing.ts       pure number tracing: digit strokes, checkpoints, in-order progress
 src/lib/focus.ts         pure focus-helper logic: head pose from face landmarks, calibration, look-away states
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
 src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
@@ -183,7 +199,9 @@ src/components/          Quiz, Balance and PowerBars (SVG), CurveGraph, LimitGra
                          (tiles, machine, gears, race bars and the Mafs graphs),
                          SiteIntro (the home page's opening moment), MorePictures
                          (pictures for the extension lessons), EarlyPictures
-                         (ten frames, base-ten blocks, fraction bars, cubes),
+                         (ten frames, base-ten blocks, fraction bars, cubes), Things
+                         (counting objects with number tags), TraceDigit and
+                         WritingLesson (the handwriting pad),
                          ReadAloud, FocusHelper (camera consent + nudge)
 scripts/copy-mediapipe.mjs  copies the MediaPipe wasm runtime into public/mediapipe
 src/app/lessons/...      lesson pages

@@ -20,7 +20,7 @@ export default function Home() {
       <header className="hero">
         <h1>Maths you can see and touch.</h1>
         <p>
-          Forty-three three-minute lessons, one idea at a time, from counting in Kindergarten to calculus. You move things, the maths answers
+          Forty-five three-minute lessons, one idea at a time, from counting in Kindergarten to calculus. You move things, the maths answers
           back.
         </p>
         <div className="hero-actions">
