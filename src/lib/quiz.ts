@@ -214,3 +214,95 @@ export const RELATED_RATES_CHECK: Question[] = [
   q("square", "A square's side grows 1 cm each second. When the side is 10 cm, the area grows about…", ["10 cm² per second", "100 cm² per second", "20 cm² per second"], 2, "dA/dt = 2s × ds/dt = 2 × 10 × 1 = 20."),
   q("ripple", "A ripple's radius grows at a steady speed. Its area grows…", ["at the same steady speed", "faster and faster", "slower and slower"], 1, "Each new ring is longer than the last, so more area is added every second."),
 ];
+
+/* ---------- Kindergarten to Grade 8 ---------- */
+
+export const COUNT_CHECK: Question[] = [
+  q("count", "Count: ● ● ● ● ●. How many dots?", ["4", "5", "6"], 1, "Touch each dot once as you count: 1, 2, 3, 4, 5."),
+  q("next", "What number comes after 7?", ["6", "9", "8"], 2, "Count on: 6, 7, 8."),
+];
+
+export const MORE_LESS_CHECK: Question[] = [
+  q("more", "Which has more: 3 apples or 6 apples?", ["6 apples", "3 apples", "the same"], 0, "Line them up: 6 has 3 left over with no partner."),
+  q("same", "4 cats and 4 dogs. Which group has more?", ["the cats", "the dogs", "neither, they are the same"], 2, "Every cat has a dog partner, so they are the same."),
+];
+
+export const ADD_10_CHECK: Question[] = [
+  q("sum", "2 + 5 =", ["6", "7", "8"], 1, "Start at 5 and count on 2: 6, 7."),
+  q("ten", "6 + ? = 10", ["4", "3", "5"], 0, "A ten frame has 10 boxes. 6 are full, so 4 are empty."),
+];
+
+export const TAKE_AWAY_CHECK: Question[] = [
+  q("left", "7 − 2 =", ["4", "5", "9"], 1, "Start with 7 and take away 2: 6, 5."),
+  q("story", "You have 6 grapes and eat 6. How many are left?", ["6", "1", "0"], 2, "Taking away all of them leaves nothing: 0."),
+];
+
+export const PLACE_VALUE_CHECK: Question[] = [
+  q("tens", "In 47, the 4 means…", ["4 ones", "4 tens", "40 tens"], 1, "47 is 4 tens (40) and 7 ones."),
+  q("make", "3 tens and 6 ones is…", ["36", "63", "9"], 0, "3 tens = 30, plus 6 ones = 36."),
+];
+
+export const SKIP_COUNT_CHECK: Question[] = [
+  q("fives", "Count by 5s: 5, 10, 15, __", ["16", "25", "20"], 2, "Each hop adds 5: 15 + 5 = 20."),
+  q("twos", "Count by 2s: 2, 4, 6, __", ["8", "7", "10"], 0, "Each hop adds 2: 6 + 2 = 8."),
+];
+
+export const ARRAYS_CHECK: Question[] = [
+  q("fact", "3 rows of 5 chairs is…", ["8 chairs", "15 chairs", "35 chairs"], 1, "3 × 5 = 15. Count by 5s three times: 5, 10, 15."),
+  q("turn", "4 × 6 is the same as…", ["6 × 4", "4 + 6", "46"], 0, "Turn the array on its side: the rows become columns, the total stays 24."),
+];
+
+export const FRACTIONS_CHECK: Question[] = [
+  q("name", "A pizza cut into 4 equal slices. You eat 1. You ate…", ["1/3", "4/1", "1/4"], 2, "1 slice out of 4 equal slices is one quarter: 1/4."),
+  q("bigger", "Which is bigger: 1/2 or 1/3?", ["1/3", "1/2", "the same"], 1, "Cut into fewer pieces, each piece is bigger. Halves beat thirds."),
+];
+
+export const EQUAL_FRACTIONS_CHECK: Question[] = [
+  q("equal", "1/2 is the same as…", ["2/4", "1/4", "2/3"], 0, "Cut each half in two: 1 of 2 parts becomes 2 of 4 parts."),
+  q("simplify", "6/8 is the same as…", ["2/3", "3/4", "6/4"], 1, "Join pairs of eighths: 6 eighths make 3 quarters."),
+];
+
+export const AREA_PERIMETER_CHECK: Question[] = [
+  q("area", "A rectangle 4 long and 3 wide has an area of…", ["7", "14", "12"], 2, "Area counts the squares inside: 4 × 3 = 12."),
+  q("perim", "The perimeter of a 5 by 2 rectangle is…", ["10", "14", "7"], 1, "Walk around the edge: 5 + 2 + 5 + 2 = 14."),
+];
+
+export const DECIMALS_CHECK: Question[] = [
+  q("read", "0.3 means…", ["3 tenths", "3 hundredths", "3 ones"], 0, "The first place after the point is tenths."),
+  q("bigger", "Which is bigger: 0.5 or 0.45?", ["0.45", "0.5", "the same"], 1, "0.5 is 50 hundredths, more than 45 hundredths."),
+];
+
+export const VOLUME_CHECK: Question[] = [
+  q("box", "A box 3 long, 2 wide and 2 high holds how many cubes?", ["7", "12", "10"], 1, "One layer is 3 × 2 = 6 cubes. Two layers: 12."),
+  q("units", "Volume measures…", ["how much space is inside", "the length of the edges", "the area of the bottom"], 0, "Volume counts the cubes that fill the space inside."),
+];
+
+export const RATIOS_CHECK: Question[] = [
+  q("scale", "2 cups of rice for 3 people. For 6 people you need…", ["5 cups", "4 cups", "6 cups"], 1, "6 people is 2 times as many, so double the rice: 4 cups."),
+  q("same", "Which ratio is the same as 1 : 3?", ["2 : 6", "2 : 4", "3 : 1"], 0, "Multiply both parts by 2: 1 : 3 becomes 2 : 6."),
+];
+
+export const NEGATIVES_CHECK: Question[] = [
+  q("drop", "It is 2° and gets 5° colder. Now it is…", ["−3°", "3°", "7°"], 0, "Drop 2 to reach 0, then 3 more below zero: −3°."),
+  q("colder", "Which is colder: −8° or −1°?", ["−1°", "the same", "−8°"], 2, "−8 is further below zero, so it is colder."),
+];
+
+export const INTEGERS_CHECK: Question[] = [
+  q("sum", "−4 + 6 =", ["−10", "2", "10"], 1, "Start at −4 and hop 6 to the right: you land on 2."),
+  q("neg", "3 + (−5) =", ["−2", "8", "2"], 0, "Adding a negative moves left: from 3, five hops left is −2."),
+];
+
+export const PERCENT_CHECK: Question[] = [
+  q("half", "50% of 40 is…", ["40", "50", "20"], 2, "50% is half. Half of 40 is 20."),
+  q("grid", "If 30 of 100 squares are shaded, that is…", ["30%", "3%", "70%"], 0, "Per cent means out of 100: 30 out of 100 is 30%."),
+];
+
+export const PATTERNS_CHECK: Question[] = [
+  q("rule", "A pattern goes 4, 7, 10, 13. The rule is…", ["n + 3", "3n + 1", "4n"], 1, "It adds 3 each time, so 3n. Figure 1 is 4, so add 1: 3n + 1."),
+  q("term", "The rule is 2n + 1. Figure 10 has…", ["21 tiles", "12 tiles", "20 tiles"], 0, "2 × 10 + 1 = 21."),
+];
+
+export const EXPONENTS_CHECK: Question[] = [
+  q("value", "2⁴ =", ["8", "16", "6"], 1, "2 × 2 × 2 × 2 = 16."),
+  q("mean", "5³ means…", ["5 × 3", "5 + 5 + 5", "5 × 5 × 5"], 2, "The small 3 says how many 5s to multiply together."),
+];
