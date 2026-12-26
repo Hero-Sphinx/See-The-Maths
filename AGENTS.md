@@ -21,5 +21,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Maths and storage logic go in pure, unit-tested functions in `src/lib/`; components only render.
 - Every drag interaction needs a keyboard/slider alternative.
 - No accounts and no personal tracking. Progress and answers stay in localStorage. The only analytics is Vercel Web Analytics (anonymous, cookieless page views); never add identifiers, cookies, session replay or per-learner events.
+- The camera is used only by the Focus helper (`src/components/FocusHelper.tsx`), only after the learner presses "Turn on the camera" in its consent panel. Frames are processed on the device and never recorded, stored or uploaded; do not add any code that sends video, images or landmarks anywhere. It is a gentle reminder, never a score, test or attention measurement.
 - No medical or treatment claims.
 - Before saying work is done, run: `npm run typecheck && npm run lint && npm test && npm run build`.

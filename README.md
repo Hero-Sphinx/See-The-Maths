@@ -1,7 +1,7 @@
 # See the Math
 
-Maths you can see and touch. Short interactive lessons from basic algebra to
-calculus (3 minutes or less, one idea per screen), designed with ADHD learners
+Maths you can see and touch. Short interactive lessons from Kindergarten counting
+to calculus (3 minutes or less, one idea per screen), designed with ADHD learners
 in mind.
 
 > A learning tool, not a medical or treatment tool. Progress is stored only in
@@ -9,8 +9,9 @@ in mind.
 
 ## How to use
 
-1. **Pick your level** on the home page: Basic algebra, Grade 10, Grade 11,
-   Grade 12 / Pre-calculus or Calculus. Not sure? Start with Basic algebra.
+1. **Pick your level** on the home page: Kindergarten to Grade 12, or
+   Calculus, grouped as Early years, Grades 3 to 5, Grades 6 to 8 and High
+   school. Not sure? Pick your grade, or one below it to warm up.
    The choice is remembered in your browser.
 2. **Press Start on lesson 1.** First comes a 10-second intro: a small
    drawing sketches the idea in three steps. Press "Watch it again" to replay
@@ -28,19 +29,29 @@ No account. Keyboard works everywhere (Tab, arrow keys on sliders, Enter).
 
 ## Lessons
 
-All 25 lessons are ready. Each level links to a free OpenStax textbook that
-covers the same topics, for anyone who wants the full written version.
+All 43 lessons are ready. From Grade 6 up, each level links to a free OpenStax
+textbook that covers the same topics (OpenStax has none for K to Grade 5).
 
 | Level | Lessons, in order | Free textbook |
 |---|---|---|
-| Basic algebra | Solve for x: keep it balanced; Collect like terms; x on both sides | Elementary Algebra 2e |
+| Kindergarten | Count to 10; More or fewer | none |
+| Grade 1 | Adding within 10; Take away | none |
+| Grade 2 | Tens and ones; Skip counting | none |
+| Grade 3 | Multiply with arrays; Fractions: equal parts | none |
+| Grade 4 | Equal fractions; Area and perimeter | none |
+| Grade 5 | Tenths and hundredths; Volume with cubes | none |
+| Grade 6 | Ratios; Below zero | Prealgebra 2e |
+| Grade 7 | Adding integers; Percent | Prealgebra 2e |
+| Grade 8 | Pattern rules; Exponents | Prealgebra 2e |
+| Basic algebra (Grade 9) | Solve for x: keep it balanced; Collect like terms; x on both sides | Elementary Algebra 2e |
 | Grade 10 | Lines: y = mx + b; Where two lines meet; Pythagoras; SOH CAH TOA; Quadratics: the shape of x²; Factoring as a rectangle | Intermediate Algebra 2e |
 | Grade 11 | What is a function?; Shift and stretch a graph; Exponential growth; Sequences and series; Sine waves | Algebra and Trigonometry 2e |
 | Grade 12 / Pre-calculus | Polynomials: ends and turns; Rational functions; Logarithms undo exponents; The unit circle; Vectors | Precalculus 2e |
 | Calculus | Limits: getting closer; The derivative is a slope; The chain rule; Optimisation; Related rates; Area under a curve | Calculus Volume 1 |
 
-The grade labels roughly follow the Ontario courses (MPM2D, MCR3U, MHF4U,
-MCV4U); they have not been checked line by line against the curriculum.
+The grade labels roughly follow the Ontario curriculum (K to Grade 8, then
+MPM2D, MCR3U, MHF4U, MCV4U); they have not been checked line by line against
+it.
 
 Every lesson follows the same shape: picture intro → warm-up quiz → explore →
 challenge → final check (same questions) → score before and after.
@@ -54,6 +65,24 @@ that part again. With reduced motion the finished drawing shows at once.
 to me" button. It uses the browser's own voice (Web Speech API), so nothing is
 sent to a server, and maths is read as words ("x squared minus 4"). The button
 is hidden in browsers without speech support.
+
+**Focus helper (opt-in, uses the camera).** A "Focus helper" button sits
+next to Read it to me in every lesson. After the learner reads a short
+consent panel and presses "Turn on the camera", the browser's front camera
+feeds Google MediaPipe Face Landmarker, running entirely in the page. A head
+pose (left/right and up/down) is compared with the learner's own starting pose
+from the first two seconds. Looking away for about 7 seconds dims the status
+dot; after about 15 seconds a gentle "Still with me?" card appears with an
+"I'm here" button. Short glances and looking down at paper are allowed.
+
+- The video never leaves the device: no frames are recorded, stored or sent.
+  Only the on/off choice is kept, in sessionStorage, for that tab.
+- The MediaPipe runtime is self-hosted from `/mediapipe` (copied from
+  `node_modules` by `scripts/copy-mediapipe.mjs` before `dev` and `build`).
+  The 3.7 MB face model is downloaded from Google's public model storage.
+- Thresholds live in `FOCUS_CONFIG` in `src/lib/focus.ts` and still need
+  tuning on real webcams and phones.
+- It is a reminder, not a test, and not a medical or attention-measuring tool.
 
 **Site intro.** The home page opens with a 3-second moment: a curve draws
 itself, a gold dot rides it, and the name writes itself in. It plays once per
@@ -126,6 +155,9 @@ src/lib/likeTerms.ts, twoSided.ts, systems.ts, quadratics.ts, functions.ts,
   trigRatios.ts, factoring.ts, sequences.ts, sineWaves.ts, rational.ts, vectors.ts,
   optimisation.ts, relatedRates.ts
                          pure maths for the other lessons, one file each
+src/lib/elementary.ts    pure maths for K to Grade 5 (counting, place value, fractions, area, decimals, volume)
+src/lib/middleSchool.ts  pure maths for Grades 6 to 8 (ratios, integers, percent, pattern rules, exponents)
+src/lib/focus.ts         pure focus-helper logic: head pose from face landmarks, calibration, look-away states
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
 src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
 src/lib/progress.ts      localStorage progress + streak (defensive parsing)
@@ -139,7 +171,10 @@ src/components/          Quiz, Balance and PowerBars (SVG), CurveGraph, LimitGra
                          shared warm-up / final check / done frame), Pictures
                          (tiles, machine, gears, race bars and the Mafs graphs),
                          SiteIntro (the home page's opening moment), MorePictures
-                         (pictures for the extension lessons), ReadAloud
+                         (pictures for the extension lessons), EarlyPictures
+                         (ten frames, base-ten blocks, fraction bars, cubes),
+                         ReadAloud, FocusHelper (camera consent + nudge)
+scripts/copy-mediapipe.mjs  copies the MediaPipe wasm runtime into public/mediapipe
 src/app/lessons/...      lesson pages
 tests/                   unit + component tests
 ```
@@ -151,5 +186,7 @@ tests/                   unit + component tests
 - Any new interaction needs a non-drag alternative (slider or buttons).
 - No accounts and no personal tracking. Progress and answers never leave the browser.
 - Usage is counted with Vercel Web Analytics: anonymous, cookieless page views only (which lessons get opened, from which countries and devices). Turn it on in the Vercel project under Analytics.
+- The camera is used only by the Focus helper, only after the learner opts in,
+  and frames never leave the device.
 - No medical or treatment claims anywhere in the UI or docs.
 - CI (typecheck, lint, test, build) must be green before merging.
