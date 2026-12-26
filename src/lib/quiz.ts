@@ -83,3 +83,37 @@ export const LINES_CHECK: Question[] = [
     explain: "A negative m means downhill. Only y = −x + 4 has a negative slope (m = −1).",
   },
 ];
+
+export const TRANSFORM_CHECK: Question[] = [
+  {
+    id: "up",
+    prompt: "Compared with y = x², the graph of y = x² + 3 is…",
+    options: ["3 units higher", "3 units to the right", "3 times narrower"],
+    correctIndex: 0,
+    explain: "Adding 3 at the end adds 3 to every y value, so the whole U moves up 3.",
+  },
+  {
+    id: "sideways",
+    prompt: "Where is the turning point of y = (x − 2)²?",
+    options: ["at x = −2", "at x = 2", "at x = 0"],
+    correctIndex: 1,
+    explain: "The bracket is 0 when x = 2, so the U sits at x = 2. The minus sign moves it right.",
+  },
+];
+
+export const LOG_CHECK: Question[] = [
+  {
+    id: "value",
+    prompt: "What is log₂ 16?",
+    options: ["8", "4", "32"],
+    correctIndex: 1,
+    explain: "Double 1 four times: 2, 4, 8, 16. So log₂ 16 = 4.",
+  },
+  {
+    id: "meaning",
+    prompt: "log₃ 9 = 2 means the same as…",
+    options: ["3² = 9", "9² = 3", "2³ = 9"],
+    correctIndex: 0,
+    explain: "A logarithm is the power: 3 to the power 2 is 9.",
+  },
+];
