@@ -9,7 +9,8 @@ import {
 /*
  * Focus helper: an opt-in, on-device camera nudge.
  * - The camera picture is analysed in this browser by MediaPipe (a face landmarker for where the
- *   learner is looking, and an object detector that only looks for a phone), then dropped.
+ *   learner is looking, and, only if the learner switches on the early-test phone check, an object
+ *   detector that only looks for a phone), then dropped.
  *   Nothing is recorded, stored or uploaded.
  * - The MediaPipe runtime is served from this site (/mediapipe, copied from node_modules at build).
  *   The two model files are downloaded from Google's model storage.
@@ -20,6 +21,8 @@ const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_landmark
 const OBJECT_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite2/int8/1/efficientdet_lite2.tflite";
 const SESSION_KEY = "see-the-math:focus-on";
 const SOUND_KEY = "see-the-math:focus-sound";
+/** The phone check is an early test, so it is off unless the learner switches it on. */
+const PHONE_KEY = "see-the-math:focus-phone";
 const SAMPLE_MS = 250;
 /** The phone check is heavier (about 150 ms on a laptop CPU), so it runs once a second. */
 const OBJECT_EVERY = 4;
@@ -58,19 +61,30 @@ async function withFallback<T>(make: (delegate: "GPU" | "CPU") => Promise<T>): P
   }
 }
 
-async function createVision(): Promise<{ face: Landmarker; objects: ObjectFinder | null }> {
+async function loadVision() {
   quietMediapipeInfo();
-  const { FaceLandmarker, FilesetResolver, ObjectDetector } = await import("@mediapipe/tasks-vision");
-  const fileset = await FilesetResolver.forVisionTasks("/mediapipe");
-  const face = await withFallback((delegate) =>
-    FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: MODEL_URL, delegate }, runningMode: "VIDEO", numFaces: 1 }),
+  const mp = await import("@mediapipe/tasks-vision");
+  const fileset = await mp.FilesetResolver.forVisionTasks("/mediapipe");
+  return { mp, fileset };
+}
+
+async function createFace(): Promise<Landmarker> {
+  const { mp, fileset } = await loadVision();
+  return withFallback((delegate) =>
+    mp.FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: MODEL_URL, delegate }, runningMode: "VIDEO", numFaces: 1 }),
   );
-  // The phone check is a bonus: if it cannot load, the look-away nudge still works.
-  // It runs on the CPU on purpose: with the GPU delegate this int8 model scored real phones near 0
-  // (tested: 0.00 on GPU against 0.50 on CPU for the same frames).
-  let objects: ObjectFinder | null = null;
+}
+
+/*
+ * The phone check (early test). Loaded only when the learner switches it on, so the 7.5 MB model is
+ * not downloaded otherwise. If it cannot load, the look-away nudge still works.
+ * It runs on the CPU on purpose: with the GPU delegate this int8 model scored real phones near 0
+ * (tested: 0.00 on GPU against 0.50 on CPU for the same frames).
+ */
+async function createPhoneFinder(): Promise<ObjectFinder | null> {
   try {
-    objects = await ObjectDetector.createFromOptions(fileset, {
+    const { mp, fileset } = await loadVision();
+    return await mp.ObjectDetector.createFromOptions(fileset, {
       baseOptions: { modelAssetPath: OBJECT_MODEL_URL, delegate: "CPU" },
       runningMode: "VIDEO",
       categoryAllowlist: ["cell phone"],
@@ -78,9 +92,8 @@ async function createVision(): Promise<{ face: Landmarker; objects: ObjectFinder
       maxResults: 3,
     });
   } catch {
-    objects = null;
+    return null;
   }
-  return { face, objects };
 }
 
 /** A soft two-note chime made in the browser (no sound file). Quiet on purpose. */
@@ -134,6 +147,22 @@ const rememberSound = (on: boolean) => {
   }
 };
 
+const phoneRemembered = () => {
+  try {
+    return window.sessionStorage.getItem(PHONE_KEY) === "on";
+  } catch {
+    return false;
+  }
+};
+const rememberPhone = (on: boolean) => {
+  try {
+    if (on) window.sessionStorage.setItem(PHONE_KEY, "on");
+    else window.sessionStorage.removeItem(PHONE_KEY);
+  } catch {
+    // Not remembered in private mode.
+  }
+};
+
 type Nudge = "drift" | "away" | "phone" | null;
 const NUDGE_TEXT: Record<Exclude<Nudge, null>, { lead: string; body: string; button: string }> = {
   drift: { lead: "Still with me?", body: "Take a breath and look back at the lesson. Working on paper? That\u2019s fine, carry on.", button: "I\u2019m here" },
@@ -156,7 +185,8 @@ export function FocusHelper() {
   const [tracker, setTracker] = useState<Tracker>(newTracker);
   const [phone, setPhone] = useState<PhoneWatch>(newPhoneWatch);
   const [sound, setSound] = useState(true);
-  const [phoneCheck, setPhoneCheck] = useState(false);
+  /** off: not wanted; loading: model downloading; on: running; failed: could not load. */
+  const [phoneCheck, setPhoneCheck] = useState<"off" | "loading" | "on" | "failed">("off");
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const landmarker = useRef<Landmarker | null>(null);
@@ -175,6 +205,22 @@ export function FocusHelper() {
     landmarker.current = null;
     finder.current?.close();
     finder.current = null;
+    setPhoneCheck("off");
+  }, []);
+
+  const startPhone = useCallback(async () => {
+    setPhoneCheck("loading");
+    const od = await createPhoneFinder();
+    // The learner may have switched it off, or turned the helper off, while it loaded.
+    if (!phoneRemembered() || !stream.current) {
+      od?.close();
+      setPhoneCheck("off");
+      return;
+    }
+    livePhone.current = newPhoneWatch();
+    setPhone(livePhone.current);
+    finder.current = od;
+    setPhoneCheck(od ? "on" : "failed");
   }, []);
 
   const start = useCallback(async () => {
@@ -190,10 +236,7 @@ export function FocusHelper() {
       if (!v) throw new Error("no-video");
       v.srcObject = stream.current;
       await v.play();
-      const vision = await createVision();
-      landmarker.current = vision.face;
-      finder.current = vision.objects;
-      setPhoneCheck(!!vision.objects);
+      landmarker.current = await createFace();
       live.current = newTracker();
       livePhone.current = newPhoneWatch();
       setTracker(live.current);
@@ -219,6 +262,7 @@ export function FocusHelper() {
       }, SAMPLE_MS);
       remember(true);
       setPhase("on");
+      if (phoneRemembered()) void startPhone();
     } catch (e) {
       stop();
       remember(false);
@@ -233,7 +277,7 @@ export function FocusHelper() {
       );
       setPhase("error");
     }
-  }, [stop]);
+  }, [stop, startPhone]);
 
   // Turn back on in the next lesson if the learner switched it on earlier in this visit.
   useEffect(() => {
@@ -254,6 +298,19 @@ export function FocusHelper() {
     setTracker(live.current);
     setPhone(livePhone.current);
   };
+  const togglePhone = () => {
+    if (phoneCheck === "on" || phoneCheck === "loading") {
+      rememberPhone(false);
+      finder.current?.close();
+      finder.current = null;
+      livePhone.current = newPhoneWatch();
+      setPhone(livePhone.current);
+      setPhoneCheck("off");
+    } else {
+      rememberPhone(true);
+      void startPhone();
+    }
+  };
   const toggleSound = () => {
     const on = !sound;
     setSound(on);
@@ -262,7 +319,7 @@ export function FocusHelper() {
   };
 
   const nudge: Nudge =
-    phase !== "on" ? null : phone.out ? "phone" : tracker.state === "away" ? "away" : tracker.state === "drifting" ? "drift" : null;
+    phase !== "on" ? null : phoneCheck === "on" && phone.out ? "phone" : tracker.state === "away" ? "away" : tracker.state === "drifting" ? "drift" : null;
 
   // One soft chime each time a new reminder appears (not repeated while it stays up).
   useEffect(() => {
@@ -287,11 +344,12 @@ export function FocusHelper() {
       {phase === "asking" && (
         <div className="focus-panel" role="dialog" aria-labelledby="focus-title">
           <p id="focus-title" className="focus-title">Focus helper</p>
-          <p>It uses your camera to notice when you have looked away for about 10 seconds, or have a phone out, and gives you a gentle nudge with a soft chime.</p>
+          <p>It uses your camera to notice when you have looked away for about 10 seconds, and gives you a gentle nudge with a soft chime.</p>
           <ul>
             <li>The video stays on this device. Nothing is recorded or sent anywhere.</li>
             <li>Short glances and looking down at paper are fine.</li>
             <li>You can mute the chime.</li>
+            <li>There is also a phone check you can switch on. It is an early test and can miss phones.</li>
             <li>Turn it off any time. It is a reminder, not a test.</li>
           </ul>
           <div className="choice-row">
@@ -309,14 +367,20 @@ export function FocusHelper() {
         <div className="focus-status" aria-live="polite">
           <span className={`focus-dot ${tracker.state}`} aria-hidden="true" />
           <span>
-            {tracker.state === "calibrating" ? "Look at the screen for a moment…" : phoneCheck ? "Focus helper is on (with phone check)" : "Focus helper is on"}
+            {tracker.state === "calibrating" ? "Look at the screen for a moment…" : "Focus helper is on"}
             {tracker.returns > 0 && ` · back ${tracker.returns} ${tracker.returns === 1 ? "time" : "times"}`}
           </span>
           <button type="button" className="link-button" aria-pressed={sound} onClick={toggleSound}>
             {sound ? "Sound on" : "Sound off"}
           </button>
+          <button type="button" className="link-button" aria-pressed={phoneCheck === "on" || phoneCheck === "loading"} onClick={togglePhone}>
+            {phoneCheck === "loading" ? "Phone check: loading…" : phoneCheck === "on" ? "Phone check (early test): on" : "Phone check (early test): off"}
+          </button>
           <button type="button" className="link-button" onClick={turnOff}>Turn off</button>
         </div>
+      )}
+      {phase === "on" && phoneCheck === "failed" && (
+        <p className="focus-status wrongish" role="status">The phone check could not load on this device. The rest of the focus helper still works.</p>
       )}
 
       {nudge && (
