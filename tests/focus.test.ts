@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FOCUS_CONFIG, acknowledge, headPose, isLooking, newTracker, step, type Point, type Pose, type Tracker } from "@/lib/focus";
+import { FOCUS_CONFIG, PHONE_CONFIG, acknowledge, dismissPhone, newPhoneWatch, phoneScore, phoneStep, headPose, isLooking, newTracker, step, type Point, type Pose, type Tracker } from "@/lib/focus";
 
 /** A fake face: only the five landmarks the helper reads, nose placed at (nx, ny). */
 function face(nx: number, ny: number): Point[] {
@@ -78,5 +78,47 @@ describe("focus tracker", () => {
     expect(isLooking({ yaw: 0.6, pitch: 0.55 }, FORWARD)).toBe(true);
     expect(isLooking({ yaw: 0.5, pitch: 0.75 }, FORWARD)).toBe(false);
     expect(isLooking(null, FORWARD)).toBe(false);
+  });
+});
+
+describe("phone watch", () => {
+  const det = (name: string, score: number) => [{ categories: [{ categoryName: name, score }] }];
+
+  it("reads only cell phone scores from detections", () => {
+    expect(phoneScore(det("cell phone", 0.7))).toBe(0.7);
+    expect(phoneScore(det("cup", 0.9))).toBe(0);
+    expect(phoneScore([])).toBe(0);
+  });
+
+  it("flags a phone kept in view, allowing short detector flicker", () => {
+    let w = newPhoneWatch();
+    w = phoneStep(w, 0, 0.8);
+    w = phoneStep(w, 1000, 0.1); // flicker
+    w = phoneStep(w, 2000, 0.8);
+    expect(w.out).toBe(false);
+    w = phoneStep(w, PHONE_CONFIG.showMs, 0.8);
+    expect(w.out).toBe(true);
+  });
+
+  it("ignores a phone that only appears briefly, and resets after it is put away", () => {
+    let w = phoneStep(newPhoneWatch(), 0, 0.8);
+    w = phoneStep(w, 1000, 0.8);
+    w = phoneStep(w, 1000 + PHONE_CONFIG.gapMs + 1, 0);
+    expect(w).toEqual(newPhoneWatch());
+    w = phoneStep(w, 10_000, 0.8);
+    expect(w.out).toBe(false);
+  });
+
+  it("clears on I'm here", () => {
+    let w = newPhoneWatch();
+    for (let t = 0; t <= PHONE_CONFIG.showMs; t += 1000) w = phoneStep(w, t, 0.9);
+    expect(w.out).toBe(true);
+    expect(dismissPhone(w)).toEqual(newPhoneWatch());
+  });
+});
+
+describe("timing", () => {
+  it("nudges at 10 seconds", () => {
+    expect(FOCUS_CONFIG.driftMs).toBe(10_000);
   });
 });

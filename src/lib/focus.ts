@@ -42,13 +42,13 @@ export interface FocusConfig {
   /** How far from their normal position still counts as looking at the screen. */
   maxYaw: number;
   maxPitch: number;
-  /** Looking away this long is "drifting" (show a gentle nudge). */
+  /** Looking away this long is "drifting": the gentle nudge and chime. */
   driftMs: number;
-  /** Looking away this long is "away". */
+  /** Looking away this long is "away": one more reminder. */
   awayMs: number;
 }
 
-export const FOCUS_CONFIG: FocusConfig = { calibrationSamples: 8, maxYaw: 0.18, maxPitch: 0.14, driftMs: 7000, awayMs: 15000 };
+export const FOCUS_CONFIG: FocusConfig = { calibrationSamples: 8, maxYaw: 0.18, maxPitch: 0.14, driftMs: 10_000, awayMs: 20_000 };
 
 export type FocusState = "calibrating" | "focused" | "drifting" | "away";
 
@@ -89,3 +89,46 @@ export function step(t: Tracker, time: number, pose: Pose | null, cfg: FocusConf
 /** The learner pressed "I'm here": treat it as coming back. */
 export const acknowledge = (t: Tracker): Tracker =>
   t.state === "drifting" || t.state === "away" ? { ...t, state: "focused", offSince: null, returns: t.returns + 1 } : t;
+
+/* ---------- Phone watch: the object detector reports whether a phone is in view ---------- */
+
+export interface PhoneConfig {
+  /** A phone seen this long (with short gaps allowed) counts as "phone out". */
+  showMs: number;
+  /** Gaps shorter than this between sightings do not reset the timer (detectors flicker). */
+  gapMs: number;
+  /** Lowest detector score that counts as a phone. */
+  minScore: number;
+}
+
+export const PHONE_CONFIG: PhoneConfig = { showMs: 4000, gapMs: 2000, minScore: 0.45 };
+
+export interface PhoneWatch {
+  /** When the current run of sightings began, or null. */
+  since: number | null;
+  /** Last time a phone was seen. */
+  lastSeen: number | null;
+  out: boolean;
+}
+
+export const newPhoneWatch = (): PhoneWatch => ({ since: null, lastSeen: null, out: false });
+
+/** Highest phone score from detector categories (COCO name "cell phone"), 0 if none. */
+export function phoneScore(detections: readonly { categories: readonly { categoryName: string; score: number }[] }[]): number {
+  let best = 0;
+  for (const d of detections) for (const c of d.categories) if (c.categoryName === "cell phone" && c.score > best) best = c.score;
+  return best;
+}
+
+/** Feed one detector result (time in ms, best phone score). */
+export function phoneStep(w: PhoneWatch, time: number, score: number, cfg: PhoneConfig = PHONE_CONFIG): PhoneWatch {
+  if (score >= cfg.minScore) {
+    const since = w.since !== null && w.lastSeen !== null && time - w.lastSeen <= cfg.gapMs ? w.since : time;
+    return { since, lastSeen: time, out: w.out || time - since >= cfg.showMs };
+  }
+  if (w.lastSeen === null || time - w.lastSeen > cfg.gapMs) return newPhoneWatch();
+  return w;
+}
+
+/** "I'm here" also clears the phone reminder; it comes back only if the phone stays in view. */
+export const dismissPhone = (w: PhoneWatch): PhoneWatch => (w.out ? newPhoneWatch() : w);
