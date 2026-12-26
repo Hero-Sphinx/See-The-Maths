@@ -28,39 +28,61 @@ No account. Keyboard works everywhere (Tab, arrow keys on sliders, Enter).
 
 ## Lessons
 
-| Level | Lesson | Status |
-|---|---|---|
-| Basic algebra | Solve for x: keep it balanced | ready |
-| Basic algebra | Collect like terms; x on both sides | coming soon |
-| Grade 10 | Lines: y = mx + b | ready |
-| Grade 10 | Where two lines meet; Quadratics | coming soon |
-| Grade 11 | Shift and stretch a graph | ready |
-| Grade 11 | Functions; Exponential growth | coming soon |
-| Grade 12 / Pre-calculus | Logarithms undo exponents | ready |
-| Grade 12 / Pre-calculus | Polynomials; The unit circle | coming soon |
-| Calculus | Limits: getting closer | ready |
-| Calculus | The derivative is a slope | ready |
-| Calculus | The chain rule; Area under a curve | coming soon |
+All 16 lessons are ready. Each level links to a free OpenStax textbook that
+covers the same topics, for anyone who wants the full written version.
 
-Every ready lesson follows the same shape: picture intro → warm-up quiz →
-explore → challenge → final check (same questions) → score before and after.
-The intro drawing is plain SVG that draws itself in three beats; with
-reduced motion the finished drawing shows at once.
+| Level | Lessons, in order | Free textbook |
+|---|---|---|
+| Basic algebra | Solve for x: keep it balanced; Collect like terms; x on both sides | Elementary Algebra 2e |
+| Grade 10 | Lines: y = mx + b; Where two lines meet; Quadratics: the shape of x² | Intermediate Algebra 2e |
+| Grade 11 | What is a function?; Shift and stretch a graph; Exponential growth | Algebra and Trigonometry 2e |
+| Grade 12 / Pre-calculus | Polynomials: ends and turns; Logarithms undo exponents; The unit circle | Precalculus 2e |
+| Calculus | Limits: getting closer; The derivative is a slope; The chain rule; Area under a curve | Calculus Volume 1 |
+
+The grade labels roughly follow the Ontario courses (MPM2D, MCR3U, MHF4U,
+MCV4U); they have not been checked line by line against the curriculum.
+
+Every lesson follows the same shape: picture intro → warm-up quiz → explore →
+challenge → final check (same questions) → score before and after.
+
+**Picture intros.** Each lesson opens with "The idea in 10 seconds": a line
+saying where you meet the idea in real life, then a small SVG drawing that
+draws itself in three beats, each with one line of text. Tap any beat to see
+that part again. With reduced motion the finished drawing shows at once.
+
+**Site intro.** The home page opens with a 3-second moment: a curve draws
+itself, a gold dot rides it, and the name writes itself in. It plays once per
+tab, has a Skip button, and is never shown with reduced motion.
 
 - **Solve for x: keep it balanced.** An equation drawn as a balance scale
   (gold boxes are x, green dots are 1). An unfair move tips it; fair moves on
-  both sides solve 2x + 3 = 11, then 3x − 4 = 11, then you check the answer by
-  putting it back in. Buttons only; "Start over" if a move makes decimals.
-- **Lines: y = mx + b.** Slide b to see where the line crosses the y-axis,
-  slide m to see steepness (with a rise-over-run step), then match two dashed
-  target lines using both sliders.
-- **Shift and stretch a graph.** Sliders for k, h and a move y = x² up,
-  sideways (the "x − 3 moves it right" surprise) and stretch it, then you match
-  y = 2(x + 1)² − 3 with all three.
-- **Logarithms undo exponents.** Press Double to build 2⁵ = 32 as bars, press
-  Halve to take 64 back to 1 (log₂ 64 = 6), then triple to 81 and pick log₃ 81.
-- **Limits: getting closer** and **The derivative is a slope**: see the lesson
-  files; both have slider or button alternatives for every drag.
+  both sides solve 2x + 3 = 11, then 3x − 4 = 11, then you check the answer.
+- **Collect like terms.** Tiles for 2x + 3 + x + 1 slide into piles (3x + 4);
+  then you count the tiles of x + 5 + 3x + 2 with + and − buttons.
+- **x on both sides.** The balance with x boxes on both pans: 3x + 2 = x + 8,
+  then 4x − 3 = x + 9, with fair-move buttons and Start over.
+- **Lines: y = mx + b.** Slide b, slide m (with a rise-over-run step), then
+  match two dashed target lines.
+- **Where two lines meet.** Slide x until both lines give the same y, then
+  move one line so they meet at x = 2.
+- **Quadratics.** Visit x = −3 to 3 to plot y = x², find the vertex of
+  y = x² − 4x + 3, then find both zeros.
+- **What is a function?** Drop numbers into a "× 2, then + 1" machine, then
+  spot the card where one input has two outputs.
+- **Shift and stretch a graph.** k, h and a move and stretch y = x²; match
+  y = 2(x + 1)² − 3.
+- **Exponential growth.** A day-by-day race between + 10 a day and × 2 a day,
+  then guess the day doubling passes 1,000.
+- **Polynomials.** Slide the degree to see the end behaviour and turns, then
+  flip the leading sign to point both ends down.
+- **Logarithms undo exponents.** Double to 32, halve 64 back to 1, triple to 81.
+- **The unit circle.** Slide the angle; cos and sin are shown as lengths, with
+  exact values (√3/2 and so on) for the special angles.
+- **Limits** and **The derivative is a slope**: sliders and buttons for every drag.
+- **The chain rule.** Three gears (× 3 then × 2 makes × 6), then y = (3x)² as
+  two machines: 6 × 3 = 18.
+- **Area under a curve.** More, thinner rectangles under y = x², then squeeze
+  the true area 8/3 between the under and over totals.
 
 Home page: level picker, "How to use" steps, a path per level with a ✓ for
 finished lessons, and a daily streak. Atkinson Hyperlegible + Shantell Sans,
@@ -94,6 +116,9 @@ src/lib/algebra.ts       pure maths: a·x + b = c, fair moves, formatting, balan
 src/lib/lines.ts         pure maths: y = mx + b, formatting, rise over run
 src/lib/transform.ts     pure maths: y = a(x − h)² + k, formatting, turning point
 src/lib/logs.ts          pure maths: powers, whole-number logs, superscripts
+src/lib/likeTerms.ts, twoSided.ts, systems.ts, quadratics.ts, functions.ts,
+  exponential.ts, polynomials.ts, unitCircle.ts, chain.ts, area.ts
+                         pure maths for the other lessons, one file each
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
 src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
 src/lib/progress.ts      localStorage progress + streak (defensive parsing)
@@ -102,7 +127,10 @@ src/lib/lessons.ts       levels and lesson catalogue
 src/components/          Quiz, Balance and PowerBars (SVG), CurveGraph, LimitGraph,
                          LineGraph and ParabolaGraph (Mafs), LessonList (level
                          picker + path), HowToUse, LessonTop, LessonIntro + intros
-                         (the picture intro for each lesson)
+                         (the picture intro for each lesson), LessonShell (the
+                         shared warm-up / final check / done frame), Pictures
+                         (tiles, machine, gears, race bars and the Mafs graphs),
+                         SiteIntro (the home page's opening moment)
 src/app/lessons/...      lesson pages
 tests/                   unit + component tests
 ```
