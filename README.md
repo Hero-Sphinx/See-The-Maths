@@ -71,16 +71,22 @@ next to Read it to me in every lesson. After the learner reads a short
 consent panel and presses "Turn on the camera", the browser's front camera
 feeds Google MediaPipe Face Landmarker, running entirely in the page. A head
 pose (left/right and up/down) is compared with the learner's own starting pose
-from the first two seconds. Looking away for about 7 seconds dims the status
-dot; after about 15 seconds a gentle "Still with me?" card appears with an
-"I'm here" button. Short glances and looking down at paper are allowed.
+from the first two seconds. After about 10 seconds of looking away a gentle
+"Still with me?" card appears with a soft two-note chime and an "I'm here"
+button; at 20 seconds a second, kinder reminder follows. Short glances and
+looking down at paper are allowed. A second on-device model (MediaPipe Object
+Detector, EfficientDet-Lite0, allowed to find only "cell phone") checks once a
+second; a phone kept in view for about 4 seconds brings up "Phone out?". The
+chime is made with the Web Audio API (no sound file) and can be muted with
+"Sound on/off"; the choice is kept for the tab.
 
 - The video never leaves the device: no frames are recorded, stored or sent.
   Only the on/off choice is kept, in sessionStorage, for that tab.
 - The MediaPipe runtime is self-hosted from `/mediapipe` (copied from
   `node_modules` by `scripts/copy-mediapipe.mjs` before `dev` and `build`).
-  The 3.7 MB face model is downloaded from Google's public model storage.
-- Thresholds live in `FOCUS_CONFIG` in `src/lib/focus.ts` and still need
+  The face model (3.7 MB) and the object model (4.6 MB) are downloaded from
+  Google's public model storage.
+- Thresholds live in `FOCUS_CONFIG` and `PHONE_CONFIG` in `src/lib/focus.ts` and still need
   tuning on real webcams and phones.
 - It is a reminder, not a test, and not a medical or attention-measuring tool.
 
