@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FocusHelper } from "@/components/FocusHelper";
 import { ReadAloud, textOf } from "@/components/ReadAloud";
 
 /** Back link, a progress track and the current step's name, shared by every lesson. */
@@ -16,8 +17,11 @@ export function LessonTop({ steps, step }: { steps: readonly string[]; step: num
           <li key={name} className={i < step ? "done" : i === step ? "now" : ""} />
         ))}
       </ol>
-      {/* key={step}: a new step stops any reading still going from the last one. */}
-      <ReadAloud key={step} label="Read this step to me" getText={() => textOf(document.querySelector("main .card"))} />
+      <div className="lesson-tools">
+        {/* key={step}: a new step stops any reading still going from the last one. */}
+        <ReadAloud key={step} label="Read this step to me" getText={() => textOf(document.querySelector("main .card"))} />
+        <FocusHelper />
+      </div>
     </header>
   );
 }
