@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroDemo } from "@/components/HeroDemo";
+import { HowToUse } from "@/components/HowToUse";
 import { LessonList, StreakBadge } from "@/components/LessonList";
 
 export default function Home() {
@@ -9,13 +10,24 @@ export default function Home() {
         <Link href="/" className="wordmark">
           See the <span>Math</span>
         </Link>
-        <StreakBadge />
+        <div className="brand-right">
+          <a href="#how" className="nav-link">How to use</a>
+          <StreakBadge />
+        </div>
       </nav>
       <header className="hero">
         <h1>Maths you can see and touch.</h1>
-        <p>Three-minute lessons, one idea at a time. You move things, the maths answers back.</p>
+        <p>
+          Three-minute lessons, one idea at a time, from basic algebra to calculus. You move things, the maths answers
+          back.
+        </p>
+        <div className="hero-actions">
+          <a href="#levels" className="primary">Pick your level</a>
+          <a href="#how" className="link-button">How it works</a>
+        </div>
       </header>
       <HeroDemo />
+      <HowToUse />
       <LessonList />
       <footer className="note">
         Built with ADHD learners in mind. A learning tool, not a medical or treatment tool. Your progress stays in this

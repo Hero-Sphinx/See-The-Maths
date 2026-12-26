@@ -39,7 +39,7 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, .hand {
+h1, h2, h3, .hand {
   font-family: var(--font-hand), var(--font-body), sans-serif;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -159,3 +159,53 @@ a { color: var(--emerald-dark); }
   --mafs-line-color: #e3efe8;
   --mafs-origin-color: #8aa79d;
 }
+
+/* ---------- Home: navigation, how to use, levels ---------- */
+h3 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 0.2rem; }
+.brand-right { display: flex; align-items: center; gap: 0.9rem; }
+.nav-link { font-weight: 700; text-decoration: none; }
+.hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.link-button {
+  background: none; border: 0; padding: 0.3rem 0; font: inherit; font-weight: 700; color: var(--emerald-dark);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: flex-start;
+}
+
+.how { background: var(--sheet); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sheet); padding: 1.1rem 1.2rem; margin: 0 0 2rem; }
+.how h2 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+.how-steps { counter-reset: how; list-style: none; margin: 0 0 0.9rem; padding: 0; display: grid; gap: 0.7rem; }
+.how-steps li { counter-increment: how; position: relative; padding-left: 46px; min-height: 34px; }
+.how-steps li::before {
+  content: counter(how); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--emerald); color: #fff; font-family: var(--font-hand), sans-serif; font-weight: 800;
+}
+.how-tips { margin: 0; padding: 0.7rem 0.9rem 0.7rem 1.9rem; background: var(--paper); border-radius: 12px; color: var(--muted); font-size: 0.95rem; }
+.how-tips li + li { margin-top: 0.25rem; }
+
+.levels-section { scroll-margin-top: 1rem; }
+.how { scroll-margin-top: 1rem; }
+.levels { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+.level {
+  font: inherit; font-weight: 700; font-size: 0.98rem; padding: 0.55rem 0.95rem; border-radius: 999px; cursor: pointer;
+  background: var(--sheet); color: var(--emerald-dark); border: 2px solid var(--emerald);
+}
+.level[aria-pressed="true"] { background: var(--emerald); color: #fff; }
+.level:hover[aria-pressed="false"] { background: var(--emerald-soft); }
+.level-covers { color: var(--muted); margin-bottom: 1.3rem; }
+.level-empty { background: var(--gold-soft); border-radius: 12px; padding: 0.7rem 0.9rem; }
+
+/* ---------- Balance lesson ---------- */
+.balance { background: var(--paper); border-radius: 16px; padding: 0.4rem 0.4rem 0.2rem; }
+.balance svg { width: 100%; height: auto; display: block; }
+.balance-key { font-size: 0.85rem; color: var(--muted); text-align: center; margin: 0.1rem auto 0.2rem; display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.key-x { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 0.75rem; }
+.key-1 { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--emerald); }
+.eq { font-family: var(--font-hand), sans-serif; font-weight: 800; font-size: 1.15em; white-space: nowrap; }
+.eq-steps { list-style: none; margin: 0; padding: 0.4rem 0.8rem; border-left: 4px solid var(--line); display: grid; gap: 0.15rem; }
+.eq-steps li { font-family: var(--font-hand), sans-serif; font-weight: 700; color: var(--muted); font-size: 1.05rem; }
+.eq-steps li.now { color: var(--ink); font-size: 1.35rem; font-weight: 800; }
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.win.wrongish { background: var(--wrong-soft); border-left-color: var(--wrong); }
+
+/* ---------- Lines lesson ---------- */
+.slider-what { font-weight: 400; color: var(--muted); }
+.readout strong.small-strong { font-size: 1.15rem; }
