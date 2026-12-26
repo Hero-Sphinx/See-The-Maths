@@ -222,6 +222,16 @@ export const COUNT_CHECK: Question[] = [
   q("next", "What number comes after 7?", ["6", "9", "8"], 2, "Count on: 6, 7, 8."),
 ];
 
+export const WRITE_1_5_CHECK: Question[] = [
+  q("stars", "How many stars? ★ ★ ★", ["3", "2", "5"], 0, "Touch each star once: 1, 2, 3."),
+  q("start", "Where do you start writing the number 1?", ["at the bottom", "at the top", "in the middle"], 1, "Numbers start at the top: 1 goes from the top straight down."),
+];
+
+export const WRITE_6_10_CHECK: Question[] = [
+  q("ten", "Which two digits make the number 10?", ["0 and 0", "1 and 1", "1 and 0"], 2, "10 is a 1 and then a 0."),
+  q("ducks", "How many ducks? 🦆 🦆 🦆 🦆 🦆 🦆 🦆", ["6", "7", "8"], 1, "Count each duck once: 5 and 2 more is 7."),
+];
+
 export const MORE_LESS_CHECK: Question[] = [
   q("more", "Which has more: 3 apples or 6 apples?", ["6 apples", "3 apples", "the same"], 0, "Line them up: 6 has 3 left over with no partner."),
   q("same", "4 cats and 4 dogs. Which group has more?", ["the cats", "the dogs", "neither, they are the same"], 2, "Every cat has a dog partner, so they are the same."),

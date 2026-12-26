@@ -26,7 +26,7 @@ const PREALGEBRA = book("Prealgebra 2e", "prealgebra-2e");
 export const BANDS: Band[] = ["Early years", "Grades 3 to 5", "Grades 6 to 8", "High school"];
 
 export const LEVELS: LevelInfo[] = [
-  { id: "k", name: "Kindergarten", short: "K", band: "Early years", covers: "Counting and comparing groups." },
+  { id: "k", name: "Kindergarten", short: "K", band: "Early years", covers: "Counting, comparing groups, and writing numbers." },
   { id: "grade1", name: "Grade 1", short: "1", band: "Early years", covers: "Adding and taking away within 10." },
   { id: "grade2", name: "Grade 2", short: "2", band: "Early years", covers: "Tens and ones, and skip counting." },
   { id: "grade3", name: "Grade 3", short: "3", band: "Grades 3 to 5", covers: "Multiplying with arrays, and first fractions." },
@@ -57,6 +57,8 @@ export interface LessonInfo {
 export const LESSONS: LessonInfo[] = [
   { id: "count", level: "k", title: "Count to 10", idea: "Fill a box with apples and count them.", minutes: 3, href: "/lessons/count", ready: true },
   { id: "more-less", level: "k", title: "More or fewer", idea: "Line two groups up to see which has more.", minutes: 3, href: "/lessons/more-less", ready: true },
+  { id: "write-1-5", level: "k", title: "Write 1 to 5", idea: "Trace each number with your finger, starting at the green dot.", minutes: 3, href: "/lessons/write-1-5", ready: true },
+  { id: "write-6-10", level: "k", title: "Write 6 to 10", idea: "Trace 6, 7, 8, 9 and 10, then count the things each one stands for.", minutes: 3, href: "/lessons/write-6-10", ready: true },
   { id: "add-10", level: "grade1", title: "Adding within 10", idea: "Push two groups together, then make 10.", minutes: 3, href: "/lessons/add-10", ready: true },
   { id: "take-away", level: "grade1", title: "Take away", idea: "Cross some out and count what is left.", minutes: 3, href: "/lessons/take-away", ready: true },
   { id: "place-value", level: "grade2", title: "Tens and ones", idea: "Build numbers from rods of ten and single cubes.", minutes: 3, href: "/lessons/place-value", ready: true },
