@@ -5,6 +5,8 @@
  * information out as text (readouts), so nothing is shown only as a picture.
  */
 
+import { Thing, type ThingKind } from "./Things";
+
 const INK = "var(--ink)";
 const MUTED = "#9bb8ad";
 const GOLD = "var(--gold)";
@@ -14,21 +16,42 @@ const GREEN_SOFT = "var(--emerald-soft)";
 const label = { fontFamily: "var(--font-hand), sans-serif", fontWeight: 700 } as const;
 const minus = (n: number) => String(n).replace("-", "−");
 
-/** Two rows of five boxes. The first `gold` are gold dots, the next `green` are green dots, `crossed` of the last are crossed out. */
-export function TenFrame({ gold, green = 0, crossed = 0 }: { gold: number; green?: number; crossed?: number }) {
+/**
+ * Two rows of five boxes. The first `gold` hold the first kind of object, the next `green` the
+ * second kind, and `crossed` of the last are crossed out (taken away). Each object carries its
+ * count (1, 2, 3 …) unless `numbered` is false; crossed ones lose their number.
+ */
+export function TenFrame({
+  gold,
+  green = 0,
+  crossed = 0,
+  kinds = ["apple", "pear"],
+  numbered = true,
+}: {
+  gold: number;
+  green?: number;
+  crossed?: number;
+  kinds?: [ThingKind, ThingKind];
+  numbered?: boolean;
+}) {
   const s = 52;
+  const kept = gold + green - crossed;
   return (
     <svg className="pic" viewBox="0 0 280 124" aria-hidden="true">
       {Array.from({ length: 10 }, (_, i) => {
         const x = 10 + (i % 5) * s;
         const y = 10 + Math.floor(i / 5) * s;
         const filled = i < gold + green;
-        const isCrossed = i >= gold + green - crossed && i < gold + green;
+        const isCrossed = filled && i >= kept;
         return (
           <g key={i}>
             <rect x={x} y={y} width={s} height={s} fill="#fff" stroke={INK} strokeWidth={2} />
-            {filled && <circle cx={x + s / 2} cy={y + s / 2} r={17} fill={i < gold ? GOLD : GREEN} className="pop-in" />}
-            {isCrossed && <path d={`M${x + 12} ${y + 12} L${x + s - 12} ${y + s - 12} M${x + s - 12} ${y + 12} L${x + 12} ${y + s - 12}`} stroke="var(--wrong)" strokeWidth={4} />}
+            {filled && (
+              <g opacity={isCrossed ? 0.35 : 1}>
+                <Thing kind={i < gold ? kinds[0] : kinds[1]} x={x + s / 2} y={y + s / 2 + 2} size={36} n={numbered && !isCrossed ? i + 1 : undefined} className="pop-in" />
+              </g>
+            )}
+            {isCrossed && <path d={`M${x + 10} ${y + 10} L${x + s - 10} ${y + s - 10} M${x + s - 10} ${y + 10} L${x + 10} ${y + s - 10}`} stroke="var(--wrong)" strokeWidth={4} strokeLinecap="round" />}
           </g>
         );
       })}
@@ -36,14 +59,15 @@ export function TenFrame({ gold, green = 0, crossed = 0 }: { gold: number; green
   );
 }
 
-/** A row of gold dots above a row of green dots, lined up so you can compare. */
-export function TwoGroups({ top, bottom }: { top: number; bottom: number }) {
+/** A row of one kind of object above a row of another, lined up so you can compare. Each row counts itself. */
+export function TwoGroups({ top, bottom, kinds = ["apple", "pear"], numbered = true }: { top: number; bottom: number; kinds?: [ThingKind, ThingKind]; numbered?: boolean }) {
   const n = Math.max(top, bottom, 1);
   const gap = Math.min(44, 300 / n);
+  const size = Math.min(36, gap - 4);
   return (
-    <svg className="pic" viewBox="0 0 320 120" aria-hidden="true">
-      {Array.from({ length: top }, (_, i) => <circle key={`t${i}`} cx={24 + i * gap} cy={32} r={15} fill={GOLD} className="pop-in" />)}
-      {Array.from({ length: bottom }, (_, i) => <circle key={`b${i}`} cx={24 + i * gap} cy={88} r={15} fill={GREEN} className="pop-in" />)}
+    <svg className="pic" viewBox="0 0 320 124" aria-hidden="true">
+      {Array.from({ length: top }, (_, i) => <Thing key={`t${i}`} kind={kinds[0]} x={24 + i * gap} y={34} size={size} n={numbered ? i + 1 : undefined} className="pop-in" />)}
+      {Array.from({ length: bottom }, (_, i) => <Thing key={`b${i}`} kind={kinds[1]} x={24 + i * gap} y={92} size={size} n={numbered ? i + 1 : undefined} className="pop-in" />)}
     </svg>
   );
 }
