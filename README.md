@@ -89,7 +89,11 @@ pose (left/right and up/down) is compared with the learner's own starting pose
 from the first two seconds. After about 10 seconds of looking away a gentle
 "Still with me?" card appears with a soft two-note chime and an "I'm here"
 button; at 20 seconds a second, kinder reminder follows. Short glances and
-looking down at paper are allowed. A second on-device model (MediaPipe Object
+looking down at paper are allowed.
+
+The phone check is an early test and is off by default. The learner switches
+it on with "Phone check (early test)" in the status bar; only then is its model
+downloaded. A second on-device model (MediaPipe Object
 Detector, EfficientDet-Lite2 int8, allowed to find only "cell phone") checks
 once a second. Because detectors flicker, it keeps an evidence count rather
 than needing an unbroken run: a phone seen in about 3 checks brings up "Phone
@@ -101,11 +105,11 @@ chime is made with the Web Audio API (no sound file) and can be muted with
 "Sound on/off"; the choice is kept for the tab.
 
 - The video never leaves the device: no frames are recorded, stored or sent.
-  Only the on/off choice is kept, in sessionStorage, for that tab.
+  Only the on/off, sound and phone-check choices are kept, in sessionStorage, for that tab.
 - The MediaPipe runtime is self-hosted from `/mediapipe` (copied from
   `node_modules` by `scripts/copy-mediapipe.mjs` before `dev` and `build`).
-  The face model (3.7 MB) and the object model (7.5 MB) are downloaded from
-  Google's public model storage.
+  The face model (3.7 MB) and, only when the phone check is on, the object
+  model (7.5 MB) are downloaded from Google's public model storage.
 - Thresholds live in `FOCUS_CONFIG` and `PHONE_CONFIG` in `src/lib/focus.ts` and still need
   tuning on real webcams and phones.
 - It is a reminder, not a test, and not a medical or attention-measuring tool.
