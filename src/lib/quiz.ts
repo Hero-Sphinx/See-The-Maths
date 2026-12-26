@@ -169,3 +169,48 @@ export const AREA_CHECK: Question[] = [
   q("thin", "Using more, thinner rectangles makes the estimate…", ["closer to the true area", "always bigger", "always zero"], 0, "Thinner rectangles leave smaller gaps, so the total gets closer to the true area."),
   q("flat", "The area under y = 2 from x = 0 to x = 3 is…", ["5", "6", "3"], 1, "It is a rectangle 3 wide and 2 tall: 3 × 2 = 6."),
 ];
+
+export const PYTHAGORAS_CHECK: Question[] = [
+  q("long", "A right triangle has short sides 6 and 8. The long side is…", ["14", "10", "48"], 1, "6² + 8² = 36 + 64 = 100, and √100 = 10."),
+  q("which", "In a² + b² = c², the side c is…", ["the shortest side", "any side", "the longest side, across from the right angle"], 2, "c is the hypotenuse: the long side opposite the square corner."),
+];
+
+export const TRIG_RATIOS_CHECK: Question[] = [
+  q("soh", "sin of an angle is…", ["opposite ÷ hypotenuse", "adjacent ÷ hypotenuse", "opposite ÷ adjacent"], 0, "SOH: Sine = Opposite over Hypotenuse."),
+  q("tan45", "At 45°, the opposite and adjacent sides are equal, so tan 45° is…", ["0", "45", "1"], 2, "tan = opposite ÷ adjacent, and a number divided by itself is 1."),
+];
+
+export const FACTORING_CHECK: Question[] = [
+  q("pair", "To factor x² + 5x + 6, find two numbers that…", ["add to 6 and multiply to 5", "add to 5 and multiply to 6", "multiply to 30"], 1, "(x + p)(x + q) expands to x² + (p + q)x + pq."),
+  q("result", "x² + 6x + 8 factors as…", ["(x + 1)(x + 8)", "(x + 2)(x + 4)", "(x + 3)(x + 3)"], 1, "2 + 4 = 6 and 2 × 4 = 8."),
+];
+
+export const SEQUENCES_CHECK: Question[] = [
+  q("next", "What comes next: 5, 8, 11, 14, …", ["17", "16", "28"], 0, "It adds 3 each time: 14 + 3 = 17."),
+  q("sum", "1 + 2 + 3 + … + 10 equals…", ["50", "100", "55"], 2, "Pair them up: 1 + 10, 2 + 9, … make five pairs of 11, so 5 × 11 = 55."),
+];
+
+export const SINE_WAVES_CHECK: Question[] = [
+  q("amp", "y = 3 sin x goes as high as…", ["1", "3", "6"], 1, "sin x goes from −1 to 1, so 3 sin x goes from −3 to 3."),
+  q("period", "y = sin 2x repeats every…", ["360°", "180°", "720°"], 1, "The 2 squeezes the wave: one full wave takes 360° ÷ 2 = 180°."),
+];
+
+export const RATIONAL_CHECK: Question[] = [
+  q("near", "As x gets closer to 0, y = 1/x (for x > 0)…", ["gets close to 0", "stays at 1", "gets huge"], 2, "1 ÷ 0.01 = 100 and 1 ÷ 0.001 = 1000: it shoots up."),
+  q("wall", "y = 1/(x − 3) has a wall (asymptote) at…", ["x = 3", "x = −3", "x = 0"], 0, "You cannot divide by zero, and x − 3 = 0 when x = 3."),
+];
+
+export const VECTORS_CHECK: Question[] = [
+  q("add", "(2, 1) + (1, 3) equals…", ["(2, 3)", "(1, −2)", "(3, 4)"], 2, "Add across, then up: 2 + 1 = 3 and 1 + 3 = 4."),
+  q("length", "The length of the vector (3, 4) is…", ["7", "5", "12"], 1, "Pythagoras: √(3² + 4²) = √25 = 5."),
+];
+
+export const OPTIMISATION_CHECK: Question[] = [
+  q("best", "With 20 m of fence, the rectangle with the most space is…", ["1 m by 9 m", "5 m by 5 m", "2 m by 8 m"], 1, "5 × 5 = 25 m², more than 9 or 16. A square wins."),
+  q("slope", "At the very top of the area graph, its slope is…", ["0", "positive", "negative"], 0, "At a peak the graph is flat for a moment, so the derivative is 0."),
+];
+
+export const RELATED_RATES_CHECK: Question[] = [
+  q("square", "A square's side grows 1 cm each second. When the side is 10 cm, the area grows about…", ["10 cm² per second", "100 cm² per second", "20 cm² per second"], 2, "dA/dt = 2s × ds/dt = 2 × 10 × 1 = 20."),
+  q("ripple", "A ripple's radius grows at a steady speed. Its area grows…", ["at the same steady speed", "faster and faster", "slower and slower"], 1, "Each new ring is longer than the last, so more area is added every second."),
+];
