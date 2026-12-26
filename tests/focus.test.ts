@@ -83,6 +83,7 @@ describe("focus tracker", () => {
 
 describe("phone watch", () => {
   const det = (name: string, score: number) => [{ categories: [{ categoryName: name, score }] }];
+  const feed = (scores: number[], w = newPhoneWatch()) => scores.reduce((acc, sc) => phoneStep(acc, sc), w);
 
   it("reads only cell phone scores from detections", () => {
     expect(phoneScore(det("cell phone", 0.7))).toBe(0.7);
@@ -90,30 +91,28 @@ describe("phone watch", () => {
     expect(phoneScore([])).toBe(0);
   });
 
-  it("flags a phone kept in view, allowing short detector flicker", () => {
-    let w = newPhoneWatch();
-    w = phoneStep(w, 0, 0.8);
-    w = phoneStep(w, 1000, 0.1); // flicker
-    w = phoneStep(w, 2000, 0.8);
-    expect(w.out).toBe(false);
-    w = phoneStep(w, PHONE_CONFIG.showMs, 0.8);
-    expect(w.out).toBe(true);
+  it("shows after a few checks with a phone, even when the detector flickers", () => {
+    expect(feed([0.8, 0.8]).out).toBe(false);
+    expect(feed([0.8, 0.8, 0.8]).out).toBe(true);
+    expect(feed([0.8, 0.2, 0.8, 0.7, 0.9]).out).toBe(true);
   });
 
-  it("ignores a phone that only appears briefly, and resets after it is put away", () => {
-    let w = phoneStep(newPhoneWatch(), 0, 0.8);
-    w = phoneStep(w, 1000, 0.8);
-    w = phoneStep(w, 1000 + PHONE_CONFIG.gapMs + 1, 0);
+  it("ignores a phone that only flashes past, or weak guesses", () => {
+    expect(feed([0.8, 0.1, 0.1, 0.8, 0.1]).out).toBe(false);
+    expect(feed([0.35, 0.35, 0.35, 0.35, 0.35]).out).toBe(false);
+  });
+
+  it("holds the reminder on weaker scores, then clears once the phone is put away", () => {
+    let w = feed([0.8, 0.8, 0.8]);
+    w = feed([0.35, 0.35], w);
+    expect(w.out).toBe(true);
+    w = feed([0, 0, 0, 0, 0], w);
     expect(w).toEqual(newPhoneWatch());
-    w = phoneStep(w, 10_000, 0.8);
-    expect(w.out).toBe(false);
   });
 
-  it("clears on I'm here", () => {
-    let w = newPhoneWatch();
-    for (let t = 0; t <= PHONE_CONFIG.showMs; t += 1000) w = phoneStep(w, t, 0.9);
-    expect(w.out).toBe(true);
-    expect(dismissPhone(w)).toEqual(newPhoneWatch());
+  it("clears on Putting it away", () => {
+    expect(dismissPhone(feed([0.9, 0.9, 0.9]))).toEqual(newPhoneWatch());
+    expect(PHONE_CONFIG.minScore).toBeGreaterThan(PHONE_CONFIG.keepScore);
   });
 });
 

@@ -92,26 +92,33 @@ export const acknowledge = (t: Tracker): Tracker =>
 
 /* ---------- Phone watch: the object detector reports whether a phone is in view ---------- */
 
+/*
+ * Detectors flicker: a phone can score 0.7 in one frame and 0.2 in the next. So instead of
+ * needing an unbroken run, this keeps an evidence count. Each check that sees a phone adds 1,
+ * each check that does not takes 1 away. The reminder shows at `showAt` and stays until the
+ * count falls back to 0 (hysteresis), with a lower score needed to keep it than to start it.
+ * Tuned on test photos: EfficientDet-Lite2 found 7 of 9 phones at 0.4 or more, and no phone-free photo
+ * scored above 0.17 except one with a camera held up.
+ */
 export interface PhoneConfig {
-  /** A phone seen this long (with short gaps allowed) counts as "phone out". */
-  showMs: number;
-  /** Gaps shorter than this between sightings do not reset the timer (detectors flicker). */
-  gapMs: number;
-  /** Lowest detector score that counts as a phone. */
+  /** Detector score needed to count as a phone. */
   minScore: number;
+  /** Lower score that still counts once the reminder is showing. */
+  keepScore: number;
+  /** Checks with a phone needed before the reminder (checks run about once a second). */
+  showAt: number;
+  /** Most evidence kept, so a phone put away clears within a few seconds. */
+  maxEvidence: number;
 }
 
-export const PHONE_CONFIG: PhoneConfig = { showMs: 4000, gapMs: 2000, minScore: 0.45 };
+export const PHONE_CONFIG: PhoneConfig = { minScore: 0.4, keepScore: 0.3, showAt: 3, maxEvidence: 5 };
 
 export interface PhoneWatch {
-  /** When the current run of sightings began, or null. */
-  since: number | null;
-  /** Last time a phone was seen. */
-  lastSeen: number | null;
+  evidence: number;
   out: boolean;
 }
 
-export const newPhoneWatch = (): PhoneWatch => ({ since: null, lastSeen: null, out: false });
+export const newPhoneWatch = (): PhoneWatch => ({ evidence: 0, out: false });
 
 /** Highest phone score from detector categories (COCO name "cell phone"), 0 if none. */
 export function phoneScore(detections: readonly { categories: readonly { categoryName: string; score: number }[] }[]): number {
@@ -120,15 +127,12 @@ export function phoneScore(detections: readonly { categories: readonly { categor
   return best;
 }
 
-/** Feed one detector result (time in ms, best phone score). */
-export function phoneStep(w: PhoneWatch, time: number, score: number, cfg: PhoneConfig = PHONE_CONFIG): PhoneWatch {
-  if (score >= cfg.minScore) {
-    const since = w.since !== null && w.lastSeen !== null && time - w.lastSeen <= cfg.gapMs ? w.since : time;
-    return { since, lastSeen: time, out: w.out || time - since >= cfg.showMs };
-  }
-  if (w.lastSeen === null || time - w.lastSeen > cfg.gapMs) return newPhoneWatch();
-  return w;
+/** Feed one detector check (the best phone score in that frame). */
+export function phoneStep(w: PhoneWatch, score: number, cfg: PhoneConfig = PHONE_CONFIG): PhoneWatch {
+  const hit = score >= (w.out ? cfg.keepScore : cfg.minScore);
+  const evidence = Math.min(cfg.maxEvidence, Math.max(0, w.evidence + (hit ? 1 : -1)));
+  return { evidence, out: w.out ? evidence > 0 : evidence >= cfg.showAt };
 }
 
-/** "I'm here" also clears the phone reminder; it comes back only if the phone stays in view. */
+/** "Putting it away" clears the phone reminder; it comes back only if the phone stays in view. */
 export const dismissPhone = (w: PhoneWatch): PhoneWatch => (w.out ? newPhoneWatch() : w);
