@@ -391,6 +391,173 @@ export const INTROS = {
       </>
     ),
   },
+  pythagoras: {
+    title: "Squares on the sides",
+    hook: "Checking a corner is square, or how long a TV screen is across.",
+    beats: ["A right triangle with short sides 3 and 4.", "Square each short side: 9 and 16.", nb("Together 25 = 5², so the long side is 5.")],
+    alt: "A right triangle with sides 3 and 4. A gold square of 9 sits on one side and a green square of 16 on the other. The long side is labelled c = 5.",
+    picture: (
+      <>
+        <Ink d="M130 110 H190 L130 30 Z" beat={0} />
+        <Ink d="M130 98 h12 v12" beat={0} extra={0.4} tone="muted" />
+        <Words x={160} y={104} beat={0} extra={0.6} size={14}>3</Words>
+        <Words x={140} y={74} beat={0} extra={0.7} size={14}>4</Words>
+        <Part beat={1}><rect x={130} y={110} width={60} height={60} className="pop f-gold strip" /></Part>
+        <Words x={160} y={146} beat={1} extra={0.2} size={20}>9</Words>
+        <Part beat={1} extra={0.4}><rect x={50} y={30} width={80} height={80} className="pop f-emerald strip" /></Part>
+        <Words x={90} y={77} beat={1} extra={0.6} size={20}>16</Words>
+        <Ink d="M190 110 L130 30" beat={2} tone="emerald" />
+        <Words x={252} y={64} beat={2} extra={0.2} size={18}>9 + 16 = 25</Words>
+        <Words x={252} y={96} beat={2} extra={0.5} size={24} tone="emerald">c = 5</Words>
+      </>
+    ),
+  },
+
+  "trig-ratios": {
+    title: "Angles set the sides",
+    hook: "Wheelchair ramps, roof slopes and how high a kite flies.",
+    beats: ["A right triangle with an angle θ at the corner.", "Name the sides: opposite θ, next to θ, and the long one.", "SOH CAH TOA: each ratio is two sides divided."],
+    alt: "A right triangle with angle theta at the bottom left. The side across from theta is gold and labelled opposite; the bottom side is green and labelled adjacent; the long side is labelled hypotenuse. SOH CAH TOA is written above.",
+    picture: (
+      <>
+        <Ink d="M40 150 H240 V40 Z" beat={0} />
+        <Ink d="M80 150 A40 40 0 0 0 75 131" beat={0} extra={0.4} tone="gold" />
+        <Words x={96} y={143} beat={0} extra={0.6} size={16} tone="gold-ink">θ</Words>
+        <Ink d="M240 150 V40" beat={1} tone="gold" />
+        <Words x={280} y={100} beat={1} extra={0.3} size={15} tone="gold-ink">opposite</Words>
+        <Ink d="M40 150 H240" beat={1} extra={0.5} tone="emerald" />
+        <Words x={140} y={172} beat={1} extra={0.8} size={15} tone="emerald">adjacent</Words>
+        <Words x={112} y={82} beat={1} extra={1} size={15}>hypotenuse</Words>
+        <Words x={110} y={30} beat={2} size={20} tone="emerald">SOH CAH TOA</Words>
+      </>
+    ),
+  },
+
+  factoring: {
+    title: "Factoring finds the rectangle",
+    hook: "Splitting a garden into beds, or undoing a multiplication.",
+    beats: ["An x² square, the start of x² + 5x + 6.", "Add 2 strips one way and 3 the other: 5x.", nb("Fill the corner with 6 squares: (x + 2)(x + 3).")],
+    alt: "A gold square labelled x squared, two green strips to its right, three green strips below, and six small squares in the corner. The sides are labelled x + 2 and x + 3.",
+    picture: (
+      <>
+        <Part beat={0}><rect x={60} y={30} width={90} height={90} className="pop f-gold strip" /></Part>
+        <Words x={105} y={82} beat={0} extra={0.3} size={22}>x²</Words>
+        {[150, 170].map((x, i) => <Part key={x} beat={1} extra={0.15 * i}><rect x={x} y={30} width={20} height={90} className="pop f-emerald strip" /></Part>)}
+        {[120, 140, 160].map((y, i) => <Part key={y} beat={1} extra={0.4 + 0.15 * i}><rect x={60} y={y} width={90} height={20} className="pop f-emerald strip" /></Part>)}
+        {[0, 1, 2, 3, 4, 5].map((k) => <Part key={k} beat={2} extra={0.08 * k}><rect x={150 + (k % 2) * 20} y={120 + Math.floor(k / 2) * 20} width={20} height={20} className="pop f-gold strip" /></Part>)}
+        <Words x={125} y={22} beat={2} extra={0.6} size={15}>x + 2</Words>
+        <Words x={256} y={100} beat={2} extra={0.8} size={17} tone="emerald">(x + 2)(x + 3)</Words>
+      </>
+    ),
+  },
+
+  sequences: {
+    title: "Patterns that add up",
+    hook: "Saving the same amount each week, or seats in a stadium's rows.",
+    beats: ["3, 7, 11, 15: each bar is taller than the last.", "The gap is always +4.", "So the next one is 19, no guessing needed."],
+    alt: "Four green bars of heights 3, 7, 11 and 15, with +4 written between them, and a dashed gold fifth bar labelled 19.",
+    picture: (
+      <>
+        <Ink d="M30 160 H300" beat={0} tone="muted" />
+        {[3, 7, 11, 15].map((v, i) => (
+          <Part key={v} beat={0} extra={0.2 + 0.2 * i}>
+            <rect x={50 + 50 * i} y={160 - v * 8} width={30} height={v * 8} className="pop grow f-emerald strip" />
+          </Part>
+        ))}
+        {[0, 1, 2].map((i) => <Words key={i} x={90 + 50 * i} y={150 - (3 + 4 * i) * 8 - 18} beat={1} extra={0.25 * i} size={15} tone="gold-ink">+4</Words>)}
+        <Ink d="M250 160 V8 H280 V160" beat={2} tone="gold" dashed />
+        <Words x={265} y={92} beat={2} extra={0.5} size={20} tone="emerald">19</Words>
+      </>
+    ),
+  },
+
+  "sine-waves": {
+    title: "Waves go round and round",
+    hook: "Sound, light, tides and the alternating current in your walls.",
+    beats: ["sin x: a wave that rises, falls and repeats.", "A bigger number in front makes it taller.", "A bigger number inside makes it repeat sooner."],
+    alt: "A dark wave crossing a middle line, a taller dashed gold wave over it, and a squeezed green wave that repeats twice as often.",
+    picture: (
+      <>
+        <Ink d="M20 90 H300" beat={0} tone="muted" />
+        <Ink d="M30 90 Q62.5 30 95 90 T160 90 T225 90 T290 90" beat={0} extra={0.3} />
+        <Ink d="M30 90 Q62.5 -10 95 90 T160 90 T225 90 T290 90" beat={1} tone="gold" dashed />
+        <Words x={62} y={24} beat={1} extra={0.5} size={15} tone="gold-ink">taller</Words>
+        <Ink d="M30 90 Q46.25 45 62.5 90 T95 90 T127.5 90 T160 90 T192.5 90 T225 90 T257.5 90 T290 90" beat={2} tone="emerald" />
+        <Words x={240} y={168} beat={2} extra={0.5} size={15} tone="emerald">repeats sooner</Words>
+      </>
+    ),
+  },
+
+  rational: {
+    title: "Dividing by almost nothing",
+    hook: "Sharing a pizza among fewer and fewer people, or how lenses focus.",
+    beats: [nb("y = 1 ÷ x: divide 1 by x."), "Near x = 0 the answer shoots off.", "x = 0 is a wall the graph never touches."],
+    alt: "Axes with two curved branches: one in the top right and one in the bottom left, both bending toward a dashed red vertical wall at x = 0.",
+    picture: (
+      <>
+        <Ink d="M20 90 H300" beat={0} tone="muted" />
+        <Ink d="M160 175 V5" beat={0} extra={0.2} tone="muted" />
+        <Ink d="M168 8 Q172 84 300 86" beat={1} />
+        <Ink d="M152 172 Q148 96 20 94" beat={1} extra={0.4} />
+        <Ink d="M160 5 V175" beat={2} tone="wrong" dashed />
+        <Words x={232} y={36} beat={2} extra={0.4} size={15} tone="wrong">never touches</Words>
+      </>
+    ),
+  },
+
+  vectors: {
+    title: "Arrows you can add",
+    hook: "A plane flying in a crosswind, or forces pulling on a bridge.",
+    beats: ["A vector is a walk: some across, some up.", "Walk a second arrow from the first one's tip.", "The shortcut from start to end is their sum."],
+    alt: "A dark arrow from the origin, a green arrow starting at its tip, and a dashed gold arrow from the start straight to the end, labelled u + v.",
+    picture: (
+      <>
+        <Ink d="M20 150 H300 M60 175 V10" beat={0} tone="muted" />
+        <Ink d="M60 150 L190 115 M176 112 L190 115 L179 125" beat={0} extra={0.3} />
+        <Words x={130} y={150} beat={0} extra={0.7} size={16}>u</Words>
+        <Ink d="M190 115 L140 30 M139 45 L140 30 L152 39" beat={1} tone="emerald" />
+        <Words x={182} y={66} beat={1} extra={0.4} size={16} tone="emerald">v</Words>
+        <Ink d="M60 150 L140 30" beat={2} tone="gold" dashed />
+        <Words x={80} y={80} beat={2} extra={0.4} size={18} tone="gold-ink">u + v</Words>
+      </>
+    ),
+  },
+
+  optimisation: {
+    title: "The best is where it's flat",
+    hook: "Least material for a box, shortest route, most profit.",
+    beats: ["20 m of fence: a long thin pen holds 9 m².", "The same fence as a square holds 25 m².", "On the area graph the best point is flat: slope 0."],
+    alt: "A long thin dashed rectangle labelled 9 square metres, a square labelled 25, and a hill-shaped curve with a flat gold line at its top labelled slope 0.",
+    picture: (
+      <>
+        <Ink d="M20 20 H182 V38 H20 Z" beat={0} tone="gold" dashed />
+        <Words x={214} y={35} beat={0} extra={0.4} size={16}>9 m²</Words>
+        <Ink d="M40 70 H130 V160 H40 Z" beat={1} tone="gold" dashed />
+        <Words x={85} y={122} beat={1} extra={0.4} size={20} tone="emerald">25 m²</Words>
+        <Ink d="M190 170 Q250 50 310 170" beat={2} />
+        <Ink d="M222 110 H278" beat={2} extra={0.5} tone="gold" />
+        <Dot x={250} y={110} beat={2} extra={0.6} />
+        <Words x={250} y={96} beat={2} extra={0.8} size={15} tone="gold-ink">slope 0</Words>
+      </>
+    ),
+  },
+
+  "related-rates": {
+    title: "Linked amounts, linked speeds",
+    hook: "A balloon filling up, or a spill spreading across the floor.",
+    beats: ["A ripple's radius grows the same each second.", "But each new ring is longer than the one before.", "So its area grows faster and faster."],
+    alt: "Concentric green rings around a dot, with the outermost ring drawn in thick gold.",
+    picture: (
+      <>
+        <Dot x={160} y={90} beat={0} tone="ink" r={4} />
+        <Ink d={ring(160, 90, 15)} beat={0} extra={0.3} tone="emerald" />
+        <Ink d={ring(160, 90, 30)} beat={1} tone="emerald" />
+        <Ink d={ring(160, 90, 45)} beat={1} extra={0.4} tone="emerald" />
+        <Ink d={ring(160, 90, 60)} beat={2} tone="gold" />
+        <Ink d={ring(160, 90, 75)} beat={2} extra={0.4} tone="gold" />
+      </>
+    ),
+  },
 } satisfies Record<string, Intro>;
 
 export type IntroId = keyof typeof INTROS;

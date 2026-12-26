@@ -15,10 +15,10 @@ const book = (title: string, slug: string) => ({ title, url: `https://openstax.o
 
 export const LEVELS: LevelInfo[] = [
   { id: "algebra", name: "Basic algebra", covers: "Solve for x and work with simple equations.", textbook: book("Elementary Algebra 2e", "elementary-algebra-2e") },
-  { id: "grade10", name: "Grade 10", covers: "Lines, slopes and quadratics.", textbook: book("Intermediate Algebra 2e", "intermediate-algebra-2e") },
-  { id: "grade11", name: "Grade 11", covers: "Functions, exponents and trigonometry.", textbook: book("Algebra and Trigonometry 2e", "algebra-and-trigonometry-2e") },
-  { id: "grade12", name: "Grade 12 / Pre-calculus", covers: "Polynomials, logarithms and the unit circle.", textbook: book("Precalculus 2e", "precalculus-2e") },
-  { id: "calculus", name: "Calculus", covers: "Limits, derivatives and area.", textbook: book("Calculus Volume 1", "calculus-volume-1") },
+  { id: "grade10", name: "Grade 10", covers: "Lines, triangles, quadratics and factoring.", textbook: book("Intermediate Algebra 2e", "intermediate-algebra-2e") },
+  { id: "grade11", name: "Grade 11", covers: "Functions, growth, sequences and waves.", textbook: book("Algebra and Trigonometry 2e", "algebra-and-trigonometry-2e") },
+  { id: "grade12", name: "Grade 12 / Pre-calculus", covers: "Polynomials, rational functions, logarithms, the unit circle and vectors.", textbook: book("Precalculus 2e", "precalculus-2e") },
+  { id: "calculus", name: "Calculus", covers: "Limits, derivatives, rates, optimisation and area.", textbook: book("Calculus Volume 1", "calculus-volume-1") },
 ];
 
 export const DEFAULT_LEVEL: LevelId = "algebra";
@@ -81,12 +81,39 @@ export const LESSONS: LessonInfo[] = [
     ready: true,
   },
   {
+    id: "pythagoras",
+    level: "grade10",
+    title: "Pythagoras: a² + b² = c²",
+    idea: "Squares on the two short sides add up to the square on the long side.",
+    minutes: 3,
+    href: "/lessons/pythagoras",
+    ready: true,
+  },
+  {
+    id: "trig-ratios",
+    level: "grade10",
+    title: "SOH CAH TOA",
+    idea: "Tilt a triangle and watch sine, cosine and tangent change.",
+    minutes: 3,
+    href: "/lessons/trig-ratios",
+    ready: true,
+  },
+  {
     id: "quadratics",
     level: "grade10",
     title: "Quadratics: the shape of x²",
     idea: "Plot x², then find the lowest point and where it hits zero.",
     minutes: 3,
     href: "/lessons/quadratics",
+    ready: true,
+  },
+  {
+    id: "factoring",
+    level: "grade10",
+    title: "Factoring as a rectangle",
+    idea: "Turn x² + 5x + 6 into a rectangle and read off its sides.",
+    minutes: 3,
+    href: "/lessons/factoring",
     ready: true,
   },
 
@@ -117,6 +144,24 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/exponential",
     ready: true,
   },
+  {
+    id: "sequences",
+    level: "grade11",
+    title: "Sequences and series",
+    idea: "Spot the pattern, then add it up with a pairing trick.",
+    minutes: 3,
+    href: "/lessons/sequences",
+    ready: true,
+  },
+  {
+    id: "sine-waves",
+    level: "grade11",
+    title: "Sine waves",
+    idea: "Stretch and squeeze a wave: height and how often it repeats.",
+    minutes: 3,
+    href: "/lessons/sine-waves",
+    ready: true,
+  },
 
   {
     id: "polynomials",
@@ -125,6 +170,15 @@ export const LESSONS: LessonInfo[] = [
     idea: "Read a polynomial's shape from its degree.",
     minutes: 3,
     href: "/lessons/polynomials",
+    ready: true,
+  },
+  {
+    id: "rational",
+    level: "grade12",
+    title: "Rational functions",
+    idea: "Divide by something near zero and the graph shoots off.",
+    minutes: 3,
+    href: "/lessons/rational",
     ready: true,
   },
   {
@@ -143,6 +197,15 @@ export const LESSONS: LessonInfo[] = [
     idea: "Sine and cosine as a point walking around a circle.",
     minutes: 3,
     href: "/lessons/unit-circle",
+    ready: true,
+  },
+  {
+    id: "vectors",
+    level: "grade12",
+    title: "Vectors: arrows you add",
+    idea: "Walk one arrow, then another: that is vector addition.",
+    minutes: 3,
+    href: "/lessons/vectors",
     ready: true,
   },
 
@@ -171,6 +234,24 @@ export const LESSONS: LessonInfo[] = [
     idea: "Two machines, one after the other.",
     minutes: 3,
     href: "/lessons/chain-rule",
+    ready: true,
+  },
+  {
+    id: "optimisation",
+    level: "calculus",
+    title: "Optimisation: the best value",
+    idea: "Find the biggest pen from a fixed fence. The top is where the slope is 0.",
+    minutes: 3,
+    href: "/lessons/optimisation",
+    ready: true,
+  },
+  {
+    id: "related-rates",
+    level: "calculus",
+    title: "Related rates",
+    idea: "A ripple grows steadily, but its area grows faster and faster.",
+    minutes: 3,
+    href: "/lessons/related-rates",
     ready: true,
   },
   {
