@@ -65,11 +65,27 @@ export const LESSONS: LessonInfo[] = [
   soon("grade10", "quadratics", "Quadratics: the shape of x²", "Bend a line into a parabola and find its vertex."),
 
   soon("grade11", "functions", "What is a function?", "One input in, exactly one output out."),
-  soon("grade11", "transformations", "Shift and stretch a graph", "Move a graph up, down, left, right, and stretch it."),
+  {
+    id: "transformations",
+    level: "grade11",
+    title: "Shift and stretch a graph",
+    idea: "Slide y = x² up, down, left and right, then stretch it.",
+    minutes: 3,
+    href: "/lessons/transformations",
+    ready: true,
+  },
   soon("grade11", "exponential", "Exponential growth", "Doubling again and again, and why it gets huge."),
 
   soon("grade12", "polynomials", "Polynomials: ends and turns", "Read a polynomial's shape from its degree."),
-  soon("grade12", "logarithms", "Logarithms undo exponents", "Ask: what power gives this number?"),
+  {
+    id: "logarithms",
+    level: "grade12",
+    title: "Logarithms undo exponents",
+    idea: "Double, then undo it: a logarithm counts the steps.",
+    minutes: 3,
+    href: "/lessons/logarithms",
+    ready: true,
+  },
   soon("grade12", "unit-circle", "The unit circle", "Sine and cosine as a point walking around a circle."),
 
   {

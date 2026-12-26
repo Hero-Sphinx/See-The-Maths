@@ -24,10 +24,11 @@ describe("home page", () => {
     expect(window.localStorage.getItem(LEVEL_KEY)).toBe("grade10");
   });
 
-  it("says clearly when a level has no lessons yet", () => {
+  it("gives every level a lesson to start", () => {
     render(<LessonList />);
     fireEvent.click(screen.getByRole("button", { name: "Grade 11" }));
-    expect(screen.getByText(/Lessons for Grade 11 are on the way/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /^Start/ })).toBeNull();
+    expect(screen.getByRole("link", { name: "Start: Shift and stretch a graph" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Grade 12 / Pre-calculus" }));
+    expect(screen.getByRole("link", { name: "Start: Logarithms undo exponents" })).toBeInTheDocument();
   });
 });
