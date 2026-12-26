@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { LESSONS, levelInfo } from "@/lib/lessons";
 import { BEAT, BeatContext, INTROS, type IntroId } from "./intros";
+import { ReadAloud } from "./ReadAloud";
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -47,6 +48,7 @@ export function LessonIntro({ id, children }: { id: IntroId; children: ReactNode
         </div>
       </header>
       <section className="card intro" aria-labelledby="intro-title">
+        <ReadAloud getText={() => [intro.title, `Where you'll meet this: ${intro.hook}`, ...intro.beats].join(". ")} />
         <p className="tag">The idea in 10 seconds</p>
         <h1 id="intro-title">{intro.title}</h1>
         <p className="intro-hook"><span>Where you&rsquo;ll meet this:</span> {intro.hook}</p>
