@@ -17,11 +17,11 @@ import {
  */
 
 const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
-const OBJECT_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite";
+const OBJECT_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite2/int8/1/efficientdet_lite2.tflite";
 const SESSION_KEY = "see-the-math:focus-on";
 const SOUND_KEY = "see-the-math:focus-sound";
 const SAMPLE_MS = 250;
-/** The phone check is heavier, so it runs every 4th sample (once a second). */
+/** The phone check is heavier (about 150 ms on a laptop CPU), so it runs once a second. */
 const OBJECT_EVERY = 4;
 
 type Phase = "off" | "asking" | "starting" | "on" | "error";
@@ -66,17 +66,17 @@ async function createVision(): Promise<{ face: Landmarker; objects: ObjectFinder
     FaceLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: MODEL_URL, delegate }, runningMode: "VIDEO", numFaces: 1 }),
   );
   // The phone check is a bonus: if it cannot load, the look-away nudge still works.
+  // It runs on the CPU on purpose: with the GPU delegate this int8 model scored real phones near 0
+  // (tested: 0.00 on GPU against 0.50 on CPU for the same frames).
   let objects: ObjectFinder | null = null;
   try {
-    objects = await withFallback((delegate) =>
-      ObjectDetector.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: OBJECT_MODEL_URL, delegate },
-        runningMode: "VIDEO",
-        categoryAllowlist: ["cell phone"],
-        scoreThreshold: 0.3,
-        maxResults: 1,
-      }),
-    );
+    objects = await ObjectDetector.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: OBJECT_MODEL_URL, delegate: "CPU" },
+      runningMode: "VIDEO",
+      categoryAllowlist: ["cell phone"],
+      scoreThreshold: 0.25,
+      maxResults: 3,
+    });
   } catch {
     objects = null;
   }
@@ -185,7 +185,7 @@ export function FocusHelper() {
     if (!audio.current) audio.current = newAudio();
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error("no-camera");
-      stream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+      stream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
       const v = video.current;
       if (!v) throw new Error("no-video");
       v.srcObject = stream.current;
@@ -211,7 +211,7 @@ export function FocusHelper() {
         tick += 1;
         const od = finder.current;
         if (od && tick % OBJECT_EVERY === 0) {
-          const p = phoneStep(livePhone.current, now, phoneScore(od.detectForVideo(v, now + 0.5).detections));
+          const p = phoneStep(livePhone.current, phoneScore(od.detectForVideo(v, now + 0.5).detections));
           const phoneChanged = p.out !== livePhone.current.out;
           livePhone.current = p;
           if (phoneChanged) setPhone(p);
