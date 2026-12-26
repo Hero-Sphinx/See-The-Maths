@@ -7,14 +7,18 @@ export interface LevelInfo {
   name: string;
   /** One short line: what this level covers. */
   covers: string;
+  /** A free OpenStax textbook that covers this level, for anyone who wants to read more. */
+  textbook: { title: string; url: string };
 }
 
+const book = (title: string, slug: string) => ({ title, url: `https://openstax.org/details/books/${slug}` });
+
 export const LEVELS: LevelInfo[] = [
-  { id: "algebra", name: "Basic algebra", covers: "Solve for x and work with simple equations." },
-  { id: "grade10", name: "Grade 10", covers: "Lines, slopes and quadratics." },
-  { id: "grade11", name: "Grade 11", covers: "Functions, exponents and trigonometry." },
-  { id: "grade12", name: "Grade 12 / Pre-calculus", covers: "Polynomials, logarithms and the unit circle." },
-  { id: "calculus", name: "Calculus", covers: "Limits and derivatives." },
+  { id: "algebra", name: "Basic algebra", covers: "Solve for x and work with simple equations.", textbook: book("Elementary Algebra 2e", "elementary-algebra-2e") },
+  { id: "grade10", name: "Grade 10", covers: "Lines, slopes and quadratics.", textbook: book("Intermediate Algebra 2e", "intermediate-algebra-2e") },
+  { id: "grade11", name: "Grade 11", covers: "Functions, exponents and trigonometry.", textbook: book("Algebra and Trigonometry 2e", "algebra-and-trigonometry-2e") },
+  { id: "grade12", name: "Grade 12 / Pre-calculus", covers: "Polynomials, logarithms and the unit circle.", textbook: book("Precalculus 2e", "precalculus-2e") },
+  { id: "calculus", name: "Calculus", covers: "Limits, derivatives and area.", textbook: book("Calculus Volume 1", "calculus-volume-1") },
 ];
 
 export const DEFAULT_LEVEL: LevelId = "algebra";
@@ -29,16 +33,6 @@ export interface LessonInfo {
   ready: boolean;
 }
 
-const soon = (level: LevelId, id: string, title: string, idea: string): LessonInfo => ({
-  id,
-  level,
-  title,
-  idea,
-  minutes: 3,
-  href: "#",
-  ready: false,
-});
-
 export const LESSONS: LessonInfo[] = [
   {
     id: "balance",
@@ -49,8 +43,24 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/balance",
     ready: true,
   },
-  soon("algebra", "like-terms", "Collect like terms", "Put the x's together and the plain numbers together."),
-  soon("algebra", "both-sides", "x on both sides", "Move every x to one side, then solve."),
+  {
+    id: "like-terms",
+    level: "algebra",
+    title: "Collect like terms",
+    idea: "Put the x's together and the plain numbers together.",
+    minutes: 3,
+    href: "/lessons/like-terms",
+    ready: true,
+  },
+  {
+    id: "both-sides",
+    level: "algebra",
+    title: "x on both sides",
+    idea: "Move every x to one side, then solve.",
+    minutes: 3,
+    href: "/lessons/both-sides",
+    ready: true,
+  },
 
   {
     id: "lines",
@@ -61,10 +71,34 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/lines",
     ready: true,
   },
-  soon("grade10", "systems", "Where two lines meet", "Two equations, one point that works for both."),
-  soon("grade10", "quadratics", "Quadratics: the shape of x²", "Bend a line into a parabola and find its vertex."),
+  {
+    id: "systems",
+    level: "grade10",
+    title: "Where two lines meet",
+    idea: "Two equations, one point that works for both.",
+    minutes: 3,
+    href: "/lessons/systems",
+    ready: true,
+  },
+  {
+    id: "quadratics",
+    level: "grade10",
+    title: "Quadratics: the shape of x²",
+    idea: "Plot x², then find the lowest point and where it hits zero.",
+    minutes: 3,
+    href: "/lessons/quadratics",
+    ready: true,
+  },
 
-  soon("grade11", "functions", "What is a function?", "One input in, exactly one output out."),
+  {
+    id: "functions",
+    level: "grade11",
+    title: "What is a function?",
+    idea: "One input in, exactly one output out.",
+    minutes: 3,
+    href: "/lessons/functions",
+    ready: true,
+  },
   {
     id: "transformations",
     level: "grade11",
@@ -74,9 +108,25 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/transformations",
     ready: true,
   },
-  soon("grade11", "exponential", "Exponential growth", "Doubling again and again, and why it gets huge."),
+  {
+    id: "exponential",
+    level: "grade11",
+    title: "Exponential growth",
+    idea: "Doubling again and again, and why it gets huge.",
+    minutes: 3,
+    href: "/lessons/exponential",
+    ready: true,
+  },
 
-  soon("grade12", "polynomials", "Polynomials: ends and turns", "Read a polynomial's shape from its degree."),
+  {
+    id: "polynomials",
+    level: "grade12",
+    title: "Polynomials: ends and turns",
+    idea: "Read a polynomial's shape from its degree.",
+    minutes: 3,
+    href: "/lessons/polynomials",
+    ready: true,
+  },
   {
     id: "logarithms",
     level: "grade12",
@@ -86,7 +136,15 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/logarithms",
     ready: true,
   },
-  soon("grade12", "unit-circle", "The unit circle", "Sine and cosine as a point walking around a circle."),
+  {
+    id: "unit-circle",
+    level: "grade12",
+    title: "The unit circle",
+    idea: "Sine and cosine as a point walking around a circle.",
+    minutes: 3,
+    href: "/lessons/unit-circle",
+    ready: true,
+  },
 
   {
     id: "limits",
@@ -106,8 +164,24 @@ export const LESSONS: LessonInfo[] = [
     href: "/lessons/derivative-slope",
     ready: true,
   },
-  soon("calculus", "chain-rule", "The chain rule", "Two machines, one after the other."),
-  soon("calculus", "area", "Area under a curve", "Fill it with rectangles, then make them thinner."),
+  {
+    id: "chain-rule",
+    level: "calculus",
+    title: "The chain rule",
+    idea: "Two machines, one after the other.",
+    minutes: 3,
+    href: "/lessons/chain-rule",
+    ready: true,
+  },
+  {
+    id: "area",
+    level: "calculus",
+    title: "Area under a curve",
+    idea: "Fill it with rectangles, then make them thinner.",
+    minutes: 3,
+    href: "/lessons/area",
+    ready: true,
+  },
 ];
 
 export function isLevelId(value: unknown): value is LevelId {
