@@ -28,16 +28,16 @@ No account. Keyboard works everywhere (Tab, arrow keys on sliders, Enter).
 
 ## Lessons
 
-All 16 lessons are ready. Each level links to a free OpenStax textbook that
+All 25 lessons are ready. Each level links to a free OpenStax textbook that
 covers the same topics, for anyone who wants the full written version.
 
 | Level | Lessons, in order | Free textbook |
 |---|---|---|
 | Basic algebra | Solve for x: keep it balanced; Collect like terms; x on both sides | Elementary Algebra 2e |
-| Grade 10 | Lines: y = mx + b; Where two lines meet; Quadratics: the shape of x² | Intermediate Algebra 2e |
-| Grade 11 | What is a function?; Shift and stretch a graph; Exponential growth | Algebra and Trigonometry 2e |
-| Grade 12 / Pre-calculus | Polynomials: ends and turns; Logarithms undo exponents; The unit circle | Precalculus 2e |
-| Calculus | Limits: getting closer; The derivative is a slope; The chain rule; Area under a curve | Calculus Volume 1 |
+| Grade 10 | Lines: y = mx + b; Where two lines meet; Pythagoras; SOH CAH TOA; Quadratics: the shape of x²; Factoring as a rectangle | Intermediate Algebra 2e |
+| Grade 11 | What is a function?; Shift and stretch a graph; Exponential growth; Sequences and series; Sine waves | Algebra and Trigonometry 2e |
+| Grade 12 / Pre-calculus | Polynomials: ends and turns; Rational functions; Logarithms undo exponents; The unit circle; Vectors | Precalculus 2e |
+| Calculus | Limits: getting closer; The derivative is a slope; The chain rule; Optimisation; Related rates; Area under a curve | Calculus Volume 1 |
 
 The grade labels roughly follow the Ontario courses (MPM2D, MCR3U, MHF4U,
 MCV4U); they have not been checked line by line against the curriculum.
@@ -49,6 +49,11 @@ challenge → final check (same questions) → score before and after.
 saying where you meet the idea in real life, then a small SVG drawing that
 draws itself in three beats, each with one line of text. Tap any beat to see
 that part again. With reduced motion the finished drawing shows at once.
+
+**Read it to me.** Every intro and every lesson step has a "Read this step
+to me" button. It uses the browser's own voice (Web Speech API), so nothing is
+sent to a server, and maths is read as words ("x squared minus 4"). The button
+is hidden in browsers without speech support.
 
 **Site intro.** The home page opens with a 3-second moment: a curve draws
 itself, a gold dot rides it, and the name writes itself in. It plays once per
@@ -117,12 +122,15 @@ src/lib/lines.ts         pure maths: y = mx + b, formatting, rise over run
 src/lib/transform.ts     pure maths: y = a(x − h)² + k, formatting, turning point
 src/lib/logs.ts          pure maths: powers, whole-number logs, superscripts
 src/lib/likeTerms.ts, twoSided.ts, systems.ts, quadratics.ts, functions.ts,
-  exponential.ts, polynomials.ts, unitCircle.ts, chain.ts, area.ts
+  exponential.ts, polynomials.ts, unitCircle.ts, chain.ts, area.ts, pythagoras.ts,
+  trigRatios.ts, factoring.ts, sequences.ts, sineWaves.ts, rational.ts, vectors.ts,
+  optimisation.ts, relatedRates.ts
                          pure maths for the other lessons, one file each
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
 src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
 src/lib/progress.ts      localStorage progress + streak (defensive parsing)
 src/lib/quiz.ts          question data and scoring
+src/lib/speech.ts        maths symbols to spoken words for Read it to me
 src/lib/lessons.ts       levels and lesson catalogue
 src/components/          Quiz, Balance and PowerBars (SVG), CurveGraph, LimitGraph,
                          LineGraph and ParabolaGraph (Mafs), LessonList (level
@@ -130,7 +138,8 @@ src/components/          Quiz, Balance and PowerBars (SVG), CurveGraph, LimitGra
                          (the picture intro for each lesson), LessonShell (the
                          shared warm-up / final check / done frame), Pictures
                          (tiles, machine, gears, race bars and the Mafs graphs),
-                         SiteIntro (the home page's opening moment)
+                         SiteIntro (the home page's opening moment), MorePictures
+                         (pictures for the extension lessons), ReadAloud
 src/app/lessons/...      lesson pages
 tests/                   unit + component tests
 ```
@@ -140,6 +149,7 @@ tests/                   unit + component tests
 - Maths and storage logic live in pure, tested functions in `src/lib/`.
   Components only render and wire them up.
 - Any new interaction needs a non-drag alternative (slider or buttons).
-- No accounts, no tracking, no server storage of learner data.
+- No accounts and no personal tracking. Progress and answers never leave the browser.
+- Usage is counted with Vercel Web Analytics: anonymous, cookieless page views only (which lessons get opened, from which countries and devices). Turn it on in the Vercel project under Analytics.
 - No medical or treatment claims anywhere in the UI or docs.
 - CI (typecheck, lint, test, build) must be green before merging.
