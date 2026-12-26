@@ -10,7 +10,7 @@ function Fill({ next }: { next: () => void }) {
   return (
     <>
       <h1>Put 7 apples in the box</h1>
-      <p>Tap to add an apple. Stop at 7.</p>
+      <p>Tap to add an apple. Each apple gets the next number. Stop at 7.</p>
       <TenFrame gold={n} />
       <div className="choice-row">
         <button type="button" className="secondary" onClick={() => setN((v) => Math.min(10, v + 1))}>Add an apple</button>
@@ -34,7 +34,7 @@ function HowMany({ next }: { next: () => void }) {
     <>
       <h1>How many apples?</h1>
       <p>A full row is 5. Count on from 5.</p>
-      <TenFrame gold={8} />
+      <TenFrame gold={8} numbered={false} />
       <Pick label="How many apples?" options={["6", "10", "8"]} correct={2} wrongHint="Count the top row (5), then keep going: 6, 7, 8.">
         <p className="win"><strong>8</strong>: 5 on top and 3 more.</p>
         <button type="button" className="primary" onClick={next}>Final check</button>

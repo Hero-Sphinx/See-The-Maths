@@ -11,8 +11,8 @@ function Together({ next }: { next: () => void }) {
   return (
     <>
       <h1>3 + 4: put them together</h1>
-      <p>3 gold dots and 4 green dots. Push them into one box and count them all.</p>
-      {joined ? <TenFrame gold={3} green={4} /> : <TwoGroups top={3} bottom={4} />}
+      <p>3 apples and 4 pears. Push them into one box and count all the fruit.</p>
+      {joined ? <TenFrame gold={3} green={4} numbered={false} /> : <TwoGroups top={3} bottom={4} />}
       {!joined && <button type="button" className="secondary" onClick={() => setJoined(true)}>Push them together</button>}
       {joined && (
         <Pick label="3 + 4 =" options={["6", "7", "8"]} correct={1} wrongHint="Count on from 3: 4, 5, 6, 7.">
@@ -30,10 +30,10 @@ function MakeTen({ next }: { next: () => void }) {
   return (
     <>
       <h1>Make 10</h1>
-      <p>6 gold dots are in the box. Add green dots until the box is full.</p>
+      <p>6 apples are in the box. Add pears until the box is full.</p>
       <TenFrame gold={6} green={g} />
       <div className="choice-row">
-        <button type="button" className="secondary" onClick={() => setG((v) => Math.min(4, v + 1))}>Add a green</button>
+        <button type="button" className="secondary" onClick={() => setG((v) => Math.min(4, v + 1))}>Add a pear</button>
         <button type="button" className="secondary" onClick={() => setG((v) => Math.max(0, v - 1))}>Take one out</button>
       </div>
       <p className="readout" aria-live="polite">6 + <strong>{g}</strong> = <strong>{total}</strong></p>

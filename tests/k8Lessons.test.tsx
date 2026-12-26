@@ -19,6 +19,8 @@ import { RatiosLesson } from "@/app/lessons/ratios/RatiosLesson";
 import { SkipCountLesson } from "@/app/lessons/skip-count/SkipCountLesson";
 import { TakeAwayLesson } from "@/app/lessons/take-away/TakeAwayLesson";
 import { VolumeLesson } from "@/app/lessons/volume/VolumeLesson";
+import { Write15Lesson } from "@/app/lessons/write-1-5/Write15Lesson";
+import { Write610Lesson } from "@/app/lessons/write-6-10/Write610Lesson";
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -41,10 +43,20 @@ const slide = (label: RegExp, value: number) =>
   fireEvent.change(screen.getByRole("slider", { name: label }), { target: { value: String(value) } });
 
 /** Each case: the lesson, its two correct quiz answers, and the explore steps to finish. */
+/** Writing lessons without a finger: "I wrote it on paper" on each number. */
+const writeOnPaper = (count: number) => {
+  for (let i = 0; i < count; i++) {
+    click("I wrote it on paper");
+    if (i < count - 1) click("Next number");
+  }
+};
+
 const CASES: [string, ComponentType, [string, string], () => void][] = [
+  ["Write 1 to 5", Write15Lesson, ["3", "at the top"], () => writeOnPaper(5)],
+  ["Write 6 to 10", Write610Lesson, ["1 and 0", "7"], () => writeOnPaper(5)],
   ["Count to 10", CountLesson, ["5", "8"], () => { click("Add an apple", 7); click("Count these"); click("8"); }],
-  ["More or fewer", MoreLessLesson, ["6 apples", "neither, they are the same"], () => { click("Gold row"); click("Make them the same"); click("Add a green", 3); }],
-  ["Adding within 10", AddLesson, ["7", "4"], () => { click("Push them together"); click("7"); click("Make 10"); click("Add a green", 4); }],
+  ["More or fewer", MoreLessLesson, ["6 apples", "neither, they are the same"], () => { click("Apples"); click("Make them the same"); click("Add a pear", 3); }],
+  ["Adding within 10", AddLesson, ["7", "4"], () => { click("Push them together"); click("7"); click("Make 10"); click("Add a pear", 4); }],
   ["Take away", TakeAwayLesson, ["5", "0"], () => { click("Take one away", 4); click("Put one back"); click("Your turn"); click("3"); }],
   ["Tens and ones", PlaceValueLesson, ["4 tens", "36"], () => { click("Add a ten", 3); click("Add a one", 4); click("Read a number"); click("52"); }],
   ["Skip counting", SkipCountLesson, ["20", "8"], () => { click("Hop 5", 6); click("Count by 10s"); click("40"); }],
