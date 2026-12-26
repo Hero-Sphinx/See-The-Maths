@@ -75,8 +75,13 @@ from the first two seconds. After about 10 seconds of looking away a gentle
 "Still with me?" card appears with a soft two-note chime and an "I'm here"
 button; at 20 seconds a second, kinder reminder follows. Short glances and
 looking down at paper are allowed. A second on-device model (MediaPipe Object
-Detector, EfficientDet-Lite0, allowed to find only "cell phone") checks once a
-second; a phone kept in view for about 4 seconds brings up "Phone out?". The
+Detector, EfficientDet-Lite2 int8, allowed to find only "cell phone") checks
+once a second. Because detectors flicker, it keeps an evidence count rather
+than needing an unbroken run: a phone seen in about 3 checks brings up "Phone
+out?", and it clears a few seconds after the phone is put away. On 15 test
+photos (9 with a phone, 6 without) Lite2 at 640×480 found 7 of 9 phones where
+the smaller Lite0 found 4, with one false alarm on a camera held up. Phones
+seen edge-on or from far away can still be missed. The
 chime is made with the Web Audio API (no sound file) and can be muted with
 "Sound on/off"; the choice is kept for the tab.
 
@@ -84,7 +89,7 @@ chime is made with the Web Audio API (no sound file) and can be muted with
   Only the on/off choice is kept, in sessionStorage, for that tab.
 - The MediaPipe runtime is self-hosted from `/mediapipe` (copied from
   `node_modules` by `scripts/copy-mediapipe.mjs` before `dev` and `build`).
-  The face model (3.7 MB) and the object model (4.6 MB) are downloaded from
+  The face model (3.7 MB) and the object model (7.5 MB) are downloaded from
   Google's public model storage.
 - Thresholds live in `FOCUS_CONFIG` and `PHONE_CONFIG` in `src/lib/focus.ts` and still need
   tuning on real webcams and phones.
