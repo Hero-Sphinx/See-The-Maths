@@ -1,31 +1,59 @@
 # See the Math
 
-Maths you can see and touch. Short interactive calculus lessons (3 minutes or
-less, one idea per screen), designed with ADHD learners in mind.
+Maths you can see and touch. Short interactive lessons from basic algebra to
+calculus (3 minutes or less, one idea per screen), designed with ADHD learners
+in mind.
 
 > A learning tool, not a medical or treatment tool. Progress is stored only in
 > the learner's own browser (localStorage); nothing is sent to a server.
 
-## What's in v1
+## How to use
 
-- **Lesson 1: "The derivative is a slope"** (curve f(x) = x²)
-  1. Warm-up quiz (answers are recorded, not revealed)
-  2. Drag a point along the curve
-  3. Shrink a secant line's gap `h` until it becomes the tangent
-  4. Tangent challenges: make the slope 0, then 2
-  5. Final check (same questions, instant feedback) → shows warm-up vs final score
-- **Lesson 2: "Limits: getting closer"** (f(x) = (x² − 1) ÷ (x − 1), a line with a hole at x = 1)
-  1. Warm-up quiz
-  2. Slide x onto the hole and see "no value" (0 ÷ 0)
-  3. Sneak up with "halfway closer" buttons from the left and the right, and watch f(x) head to 2
-  4. Challenge: get f(x) within 0.01 of 2 without standing on x = 1
-  5. A jump graph: the two sides head to 2 and 3, so the limit does not exist
-  6. Final check → warm-up vs final score
-- Home page with lesson cards, completion count and a daily streak
-- Every drag interaction has a keyboard/slider alternative
-- Atkinson Hyperlegible font, `prefers-reduced-motion` respected, mobile-first
+1. **Pick your level** on the home page: Basic algebra, Grade 10, Grade 11,
+   Grade 12 / Pre-calculus or Calculus. Not sure? Start with Basic algebra.
+   The choice is remembered in your browser.
+2. **Press Start on lesson 1.** Each lesson takes about 3 minutes and shows
+   one step at a time; the bar at the top shows how far you are.
+3. **Answer the warm-up.** 2 quick questions. Guessing is fine: they only
+   exist so you can see how much you learned.
+4. **Move things and watch.** Drag the green dot, slide a slider or press a
+   button. If you are not sure what to do, read the line that starts with ↳.
+5. **Finish with the final check.** The same 2 questions again; you see your
+   score before and after, and the lesson gets a ✓ on your path.
 
-Coming next: the chain rule, area under a curve.
+No account. Keyboard works everywhere (Tab, arrow keys on sliders, Enter).
+"← All lessons" at the top of any lesson goes back home.
+
+## Lessons
+
+| Level | Lesson | Status |
+|---|---|---|
+| Basic algebra | Solve for x: keep it balanced | ready |
+| Basic algebra | Collect like terms; x on both sides | coming soon |
+| Grade 10 | Lines: y = mx + b | ready |
+| Grade 10 | Where two lines meet; Quadratics | coming soon |
+| Grade 11 | Functions; Shift and stretch; Exponential growth | coming soon |
+| Grade 12 / Pre-calculus | Polynomials; Logarithms; The unit circle | coming soon |
+| Calculus | Limits: getting closer | ready |
+| Calculus | The derivative is a slope | ready |
+| Calculus | The chain rule; Area under a curve | coming soon |
+
+Every ready lesson follows the same shape: warm-up quiz → explore → challenge →
+final check (same questions) → score before and after.
+
+- **Solve for x: keep it balanced.** An equation drawn as a balance scale
+  (gold boxes are x, green dots are 1). An unfair move tips it; fair moves on
+  both sides solve 2x + 3 = 11, then 3x − 4 = 11, then you check the answer by
+  putting it back in. Buttons only; "Start over" if a move makes decimals.
+- **Lines: y = mx + b.** Slide b to see where the line crosses the y-axis,
+  slide m to see steepness (with a rise-over-run step), then match two dashed
+  target lines using both sliders.
+- **Limits: getting closer** and **The derivative is a slope**: see the lesson
+  files; both have slider or button alternatives for every drag.
+
+Home page: level picker, "How to use" steps, a path per level with a ✓ for
+finished lessons, and a daily streak. Atkinson Hyperlegible + Shantell Sans,
+`prefers-reduced-motion` respected, mobile-first.
 
 ## Stack
 
@@ -51,12 +79,15 @@ npm run build
 ## Project layout
 
 ```
+src/lib/algebra.ts       pure maths: a·x + b = c, fair moves, formatting, balance tilt
+src/lib/lines.ts         pure maths: y = mx + b, formatting, rise over run
 src/lib/calculus.ts      pure maths: secant/derivative/tangent, slope wording
 src/lib/limits.ts        pure maths: hole and jump functions, one-sided values, limit verdict
 src/lib/progress.ts      localStorage progress + streak (defensive parsing)
 src/lib/quiz.ts          question data and scoring
-src/lib/lessons.ts       lesson catalogue
-src/components/          Quiz, CurveGraph and LimitGraph (Mafs), LessonList
+src/lib/lessons.ts       levels and lesson catalogue
+src/components/          Quiz, Balance (SVG), CurveGraph, LimitGraph and LineGraph (Mafs),
+                         LessonList (level picker + path), HowToUse, LessonTop
 src/app/lessons/...      lesson pages
 tests/                   unit + component tests
 ```

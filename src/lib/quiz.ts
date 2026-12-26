@@ -49,3 +49,37 @@ export const LIMIT_CHECK: Question[] = [
     explain: "Both sides must head to the same value. They disagree, so there is no limit.",
   },
 ];
+
+export const BALANCE_CHECK: Question[] = [
+  {
+    id: "fair",
+    prompt: "To solve x + 7 = 10, the fair first move is…",
+    options: ["take 7 from both sides", "take 7 from the left side only", "add 7 to both sides"],
+    correctIndex: 0,
+    explain: "Whatever you do to one side, do to the other. Taking 7 from both sides leaves x = 3.",
+  },
+  {
+    id: "divide",
+    prompt: "If 2x = 12, then x is…",
+    options: ["24", "6", "10"],
+    correctIndex: 1,
+    explain: "Divide both sides by 2: x = 12 ÷ 2 = 6.",
+  },
+];
+
+export const LINES_CHECK: Question[] = [
+  {
+    id: "intercept",
+    prompt: "Where does the line y = 3x + 2 cross the y-axis?",
+    options: ["at y = 3", "at y = 2", "at y = 5"],
+    correctIndex: 1,
+    explain: "b is where the line crosses the y-axis. Here b = 2.",
+  },
+  {
+    id: "downhill",
+    prompt: "Which line goes downhill from left to right?",
+    options: ["y = 2x + 1", "y = −x + 4", "y = 0.5x − 3"],
+    correctIndex: 1,
+    explain: "A negative m means downhill. Only y = −x + 4 has a negative slope (m = −1).",
+  },
+];
