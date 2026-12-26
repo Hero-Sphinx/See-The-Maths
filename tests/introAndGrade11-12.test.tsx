@@ -46,7 +46,10 @@ describe("LessonIntro", () => {
       expect(intro, lesson.id).toBeDefined();
       expect(intro.beats).toHaveLength(3);
       expect(intro.hook.length).toBeGreaterThan(10);
-      expect(levelInfo(lesson.level).textbook.url).toMatch(/^https:\/\/openstax\.org\/details\/books\//);
+      // OpenStax has no books below Grade 6, so K–5 levels have none; every other level must link one.
+      const book = levelInfo(lesson.level).textbook;
+      if (["k", "grade1", "grade2", "grade3", "grade4", "grade5"].includes(lesson.level)) expect(book).toBeUndefined();
+      else expect(book?.url).toMatch(/^https:\/\/openstax\.org\/details\/books\//);
     }
   });
 

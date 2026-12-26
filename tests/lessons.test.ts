@@ -10,8 +10,12 @@ describe("lesson catalogue", () => {
   it("links every ready lesson to a page", () => {
     for (const l of LESSONS.filter((x) => x.ready)) expect(l.href).toMatch(/^\/lessons\//);
   });
-  it("covers algebra through calculus, in order", () => {
-    expect(LEVELS.map((l) => l.id)).toEqual(["algebra", "grade10", "grade11", "grade12", "calculus"]);
+  it("covers Kindergarten through calculus, in order", () => {
+    expect(LEVELS.map((l) => l.id)).toEqual([
+      "k", "grade1", "grade2", "grade3", "grade4", "grade5", "grade6", "grade7", "grade8", "algebra", "grade10", "grade11", "grade12", "calculus",
+    ]);
+    for (const l of LEVELS) expect(l.name).toContain(l.short === "K" ? "K" : l.short);
+    for (const l of LEVELS) expect(lessonsFor(l.id).filter((x) => x.ready).length).toBeGreaterThanOrEqual(2);
     expect(isLevelId(DEFAULT_LEVEL)).toBe(true);
     expect(isLevelId("grade9")).toBe(false);
   });
