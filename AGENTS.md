@@ -20,6 +20,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Maths and storage logic go in pure, unit-tested functions in `src/lib/`; components only render.
 - Every drag interaction needs a keyboard/slider alternative.
-- No accounts, tracking or server-side learner data. Progress stays in localStorage.
+- No accounts and no personal tracking. Progress and answers stay in localStorage. The only analytics is Vercel Web Analytics (anonymous, cookieless page views); never add identifiers, cookies, session replay or per-learner events.
 - No medical or treatment claims.
 - Before saying work is done, run: `npm run typecheck && npm run lint && npm test && npm run build`.

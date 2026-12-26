@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Shantell_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import "./globals.css";
 
@@ -22,6 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Script src="/intro-seen.js" strategy="beforeInteractive" />
         {children}
+        {/* Vercel Web Analytics: anonymous, cookieless page-view counts. No personal data, no learner answers. */}
+        <Analytics />
       </body>
     </html>
   );
